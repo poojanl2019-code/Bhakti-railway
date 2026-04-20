@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bhakti Ras — Vedic Wisdom & ISKCON Lecture Videos</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --saffron: #E8671A;
+            --deep-saffron: #C4501A;
+            --gold: #C9A027;
+            --maroon: #6B1A1A;
+            --deep-maroon: #4A0E0E;
+            --cream: #FDF6E3;
+            --light-cream: #FFFDF7;
+            --parchment: #F5E6C8;
+            --dark-parchment: #E8D5A3;
+            --text-dark: #2C1810;
+            --text-medium: #5C3D2E;
+            --text-light: #8B6B5A;
+            --nav-height: 62px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--parchment); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+        /* ===================== TOP NAV ===================== */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            height: var(--nav-height);
+            background: linear-gradient(135deg, var(--deep-maroon) 0%, var(--maroon) 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 36px;
+            gap: 0;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-om {
+            font-size: 26px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(201,160,39,0.5);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(201,160,39,0.3); }
+            to   { text-shadow: 0 0 30px rgba(201,160,39,0.8), 0 0 50px rgba(201,160,39,0.2); }
+        }
+
+        .nav-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 48px;
+        }
+
+        .nav-link {
+            background: none;
+            border: none;
+            color: rgba(253,246,227,0.7);
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--cream);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-link.active {
+            color: var(--gold);
+            background: rgba(201,160,39,0.12);
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 20px;
+            background: rgba(255,255,255,0.15);
+            margin: 0 8px;
+        }
+
+        /* ===================== HOME PAGE ===================== */
+        .home-hero {
+            background: linear-gradient(160deg, var(--deep-maroon) 0%, #6B1A1A 40%, #8B2500 70%, #5c1a00 100%);
+            padding: 90px 40px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 15% 50%, rgba(201,160,39,0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 50%, rgba(201,160,39,0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 100%, rgba(201,160,39,0.04) 0%, transparent 50%);
+        }
+
+        .hero-om {
+            font-size: 64px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 20px;
+            position: relative;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 8px;
+            position: relative;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+            line-height: 1.1;
+        }
+
+        .hero-divider {
+            width: 180px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 22px auto;
+            position: relative;
+        }
+
+        .hero-divider::before {
+            content: '✦';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 10px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 21px;
+            color: var(--parchment);
+            letter-spacing: 0.5px;
+            position: relative;
+            opacity: 0.9;
+            font-style: italic;
+            max-width: 560px;
+            margin: 0 auto 38px;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .hero-btn-primary {
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(232,103,26,0.4);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(232,103,26,0.5);
+        }
+
+        .hero-btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--cream);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 16px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-btn-secondary:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-3px);
+        }
+
+        /* Feature cards row */
+        .home-features {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .features-label {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--saffron);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid var(--dark-parchment);
+            border-radius: 16px;
+            padding: 36px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(44,24,16,0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(44,24,16,0.14);
+            border-color: var(--gold);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            display: block;
+        }
+
+        .feature-label {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--saffron);
+            text-transform: uppercase;
+        }
+
+        .feature-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--deep-maroon);
+            line-height: 1.3;
+        }
+
+        .feature-desc {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            color: var(--text-medium);
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .feature-cta {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--saffron);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Featured verse section */
+        .home-verse {
+            background: linear-gradient(135deg, var(--deep-maroon) 0%, var(--maroon) 100%);
+            padding: 56px 40px;
+            text-align: center;
+        }
+
+        .home-verse-label {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: var(--gold);
+            margin-bottom: 28px;
+            opacity: 0.8;
+        }
+
+        .home-verse-devanagari {
+            font-family: serif;
+            font-size: 22px;
+            color: var(--gold);
+            line-height: 2;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .home-verse-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 22px;
+            font-style: italic;
+            color: var(--cream);
+            max-width: 680px;
+            margin: 0 auto 16px;
+            line-height: 1.7;
+        }
+
+        .home-verse-cite {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        /* ===================== LIBRARY PAGE ===================== */
+        .library-header {
+            background: linear-gradient(135deg, var(--deep-maroon) 0%, var(--maroon) 50%, #8B2500 100%);
+            padding: 56px 40px 46px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .library-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(201,160,39,0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 50%, rgba(201,160,39,0.08) 0%, transparent 60%);
+        }
+
+        .om-symbol {
+            font-size: 48px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 14px;
+            text-shadow: 0 0 40px rgba(201,160,39,0.6);
+            position: relative;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        .library-title {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 5px;
+            position: relative;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .gold-divider {
+            width: 140px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 16px auto;
+            position: relative;
+        }
+
+        .gold-divider::before {
+            content: '✦';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 10px;
+        }
+
+        .library-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 18px;
+            color: var(--parchment);
+            letter-spacing: 1px;
+            position: relative;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .library-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 40px 60px;
+        }
+
+        .section-label {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--saffron);
+            margin-bottom: 28px;
+        }
+
+        .featured-book {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 50px;
+            background: white;
+            border-radius: 16px;
+            padding: 44px;
+            box-shadow: 0 8px 40px rgba(44,24,16,0.1);
+            border: 1px solid var(--dark-parchment);
+            margin-bottom: 56px;
+            align-items: center;
+        }
+
+        .book-cover-large {
+            width: 210px;
+            height: 310px;
+            border-radius: 4px 12px 12px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px 20px;
+            box-shadow: -6px 6px 24px rgba(0,0,0,0.35), inset -3px 0 8px rgba(0,0,0,0.2);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .book-cover-large:hover {
+            transform: translateY(-6px) rotate(1.5deg);
+            box-shadow: -8px 12px 36px rgba(0,0,0,0.45);
+        }
+
+        .cover-om { font-size: 38px; color: var(--gold); text-shadow: 0 0 20px rgba(201,160,39,0.7); margin-bottom: 14px; }
+
+        .cover-title {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            color: #F5E6C8;
+            font-weight: 600;
+            letter-spacing: 2px;
+            line-height: 1.6;
+        }
+
+        .cover-author {
+            font-family: 'Crimson Text', serif;
+            font-size: 10px;
+            color: var(--gold);
+            margin-top: 14px;
+            font-style: italic;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .cover-ornament { position: absolute; bottom: 18px; font-size: 22px; color: var(--gold); opacity: 0.6; }
+        .cover-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 10px auto; opacity: 0.6; }
+
+        .featured-book-info h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 26px;
+            color: var(--deep-maroon);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .featured-book-info .author {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            color: var(--text-medium);
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .book-stats {
+            display: flex;
+            gap: 36px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--dark-parchment);
+        }
+
+        .stat-number { font-family: 'Cinzel', serif; font-size: 26px; color: var(--saffron); font-weight: 600; }
+        .stat-label { font-size: 10px; color: var(--text-light); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+        .book-description {
+            font-family: 'Crimson Text', serif;
+            font-size: 17px;
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .explore-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            color: white;
+            border: none;
+            padding: 15px 38px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 18px rgba(232,103,26,0.35);
+        }
+
+        .explore-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,103,26,0.45); }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 32px;
+        }
+
+        .book-card { display: flex; flex-direction: column; align-items: center; cursor: default; }
+
+        .book-cover-small {
+            width: 130px;
+            height: 190px;
+            border-radius: 3px 10px 10px 3px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 16px;
+            box-shadow: -3px 3px 14px rgba(0,0,0,0.28);
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .coming-soon-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            border-radius: 3px 10px 10px 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .coming-soon-badge {
+            background: var(--gold);
+            color: var(--deep-maroon);
+            font-family: 'Cinzel', serif;
+            font-size: 8px;
+            letter-spacing: 2px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .book-card-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 14px;
+            color: var(--text-dark);
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* ===================== VIDEOS PAGE ===================== */
+        .videos-page {
+            min-height: calc(100vh - var(--nav-height));
+        }
+
+        .videos-header {
+            background: linear-gradient(135deg, var(--deep-maroon) 0%, var(--maroon) 60%, #7a2000 100%);
+            padding: 48px 40px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .videos-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 120%, rgba(201,160,39,0.07) 0%, transparent 60%);
+        }
+
+        .videos-title {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 5px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .videos-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 17px;
+            color: var(--parchment);
+            font-style: italic;
+            opacity: 0.85;
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .video-search-bar {
+            position: relative;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .video-search-input {
+            width: 100%;
+            padding: 16px 56px 16px 22px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(201,160,39,0.3);
+            background: rgba(255,255,255,0.1);
+            color: var(--cream);
+            font-family: 'Crimson Text', serif;
+            font-size: 17px;
+            outline: none;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .video-search-input::placeholder { color: rgba(253,246,227,0.45); }
+        .video-search-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.14); }
+
+        .video-search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        .video-search-btn:hover { transform: translateY(-50%) scale(1.05); }
+
+        .videos-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 40px 60px;
+        }
+
+        /* Category chips */
+        .category-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .cat-chip {
+            background: white;
+            border: 1.5px solid var(--dark-parchment);
+            color: var(--text-medium);
+            padding: 8px 20px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-family: 'Crimson Text', serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cat-chip:hover, .cat-chip.active {
+            background: var(--saffron);
+            color: white;
+            border-color: var(--saffron);
+            transform: translateY(-1px);
+        }
+
+        /* Video grid */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--dark-parchment);
+            box-shadow: 0 3px 16px rgba(44,24,16,0.07);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 32px rgba(44,24,16,0.14);
+            border-color: var(--gold);
+        }
+
+        .video-thumb-wrap {
+            position: relative;
+            padding-top: 56.25%;
+            background: #111;
+            overflow: hidden;
+        }
+
+        .video-thumb {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover .video-thumb { transform: scale(1.04); }
+
+        .video-play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .video-card:hover .video-play-overlay { background: rgba(0,0,0,0.3); }
+
+        .play-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.2s;
+        }
+
+        .video-card:hover .play-icon { opacity: 1; transform: scale(1); }
+
+        .video-info {
+            padding: 16px;
+        }
+
+        .video-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-channel {
+            font-size: 12px;
+            color: var(--saffron);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .video-desc {
+            font-family: 'Crimson Text', serif;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 6px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Video loading / empty states */
+        .videos-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .videos-empty-icon { font-size: 56px; margin-bottom: 20px; display: block; }
+
+        .videos-empty-title {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: var(--deep-maroon);
+            margin-bottom: 10px;
+        }
+
+        .videos-empty-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 17px;
+            color: var(--text-medium);
+            max-width: 460px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .videos-loading {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .video-skeleton {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--dark-parchment);
+        }
+
+        .skeleton-thumb {
+            height: 180px;
+            background: linear-gradient(90deg, var(--parchment) 25%, var(--dark-parchment) 50%, var(--parchment) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .skeleton-text {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .skeleton-line {
+            height: 14px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--parchment) 25%, var(--dark-parchment) 50%, var(--parchment) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Video modal */
+        .video-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            backdrop-filter: blur(6px);
+        }
+
+        .video-modal {
+            background: var(--light-cream);
+            border-radius: 16px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 780px;
+            height: calc(100vh - 64px);
+            max-height: 860px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+        }
+
+        /* Top: video preview card */
+        .modal-video-card {
+            background: linear-gradient(135deg, var(--deep-maroon), #5c1010);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            flex-shrink: 0;
+        }
+
+        .modal-thumb {
+            width: 120px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+        }
+
+        .modal-thumb-placeholder {
+            width: 120px;
+            height: 68px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .modal-video-meta { flex: 1; min-width: 0; }
+
+        .modal-video-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--cream);
+            line-height: 1.3;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .modal-channel {
+            font-size: 12px;
+            color: var(--gold);
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+
+        .modal-yt-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--saffron);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            padding: 5px 14px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .modal-yt-link:hover { background: var(--deep-saffron); }
+
+        .modal-close {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: rgba(255,255,255,0.8);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+            align-self: flex-start;
+        }
+
+        .modal-close:hover { background: rgba(255,255,255,0.2); color: white; }
+
+        /* Chat area */
+        .modal-chat-header {
+            padding: 12px 20px;
+            background: var(--parchment);
+            border-bottom: 1px solid var(--dark-parchment);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-chat-title {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--saffron);
+        }
+
+        .modal-chat-sub {
+            font-family: 'Crimson Text', serif;
+            font-size: 13px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .modal-chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-welcome {
+            background: white;
+            border: 1px solid var(--dark-parchment);
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .modal-welcome-om {
+            font-size: 32px;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .modal-welcome h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            color: var(--deep-maroon);
+            margin-bottom: 10px;
+        }
+
+        .modal-welcome p {
+            font-family: 'Crimson Text', serif;
+            font-size: 15px;
+            color: var(--text-medium);
+            line-height: 1.65;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .modal-suggestions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .modal-chip {
+            background: var(--cream);
+            border: 1px solid var(--dark-parchment);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Crimson Text', serif;
+            font-size: 14px;
+            color: var(--text-medium);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            line-height: 1.4;
+        }
+
+        .modal-chip:hover { background: var(--saffron); color: white; border-color: var(--saffron); }
+
+        .modal-msg-user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            color: white;
+            padding: 12px 16px;
+            border-radius: 16px 16px 3px 16px;
+            font-family: 'Crimson Text', serif;
+            font-size: 15px;
+            max-width: 80%;
+            line-height: 1.55;
+        }
+
+        .modal-msg-bot {
+            align-self: flex-start;
+            background: white;
+            border: 1px solid var(--dark-parchment);
+            padding: 14px 16px;
+            border-radius: 3px 16px 16px 16px;
+            font-family: 'Crimson Text', serif;
+            font-size: 15px;
+            color: var(--text-dark);
+            max-width: 88%;
+            line-height: 1.75;
+            box-shadow: 0 2px 8px rgba(44,24,16,0.06);
+        }
+
+        .modal-timestamps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--dark-parchment);
+        }
+
+        .timestamp-chip {
+            background: var(--parchment);
+            border: 1px solid var(--dark-parchment);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-family: 'Inter', sans-serif;
+            color: var(--saffron);
+            font-weight: 600;
+        }
+
+        .modal-msg-thinking {
+            align-self: flex-start;
+            display: flex;
+            gap: 5px;
+            padding: 14px 16px;
+            background: white;
+            border: 1px solid var(--dark-parchment);
+            border-radius: 3px 16px 16px 16px;
+        }
+
+        .modal-chat-input-area {
+            padding: 14px 16px;
+            background: white;
+            border-top: 1px solid var(--dark-parchment);
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+
+        .modal-chat-input {
+            flex: 1;
+            border: 1.5px solid var(--dark-parchment);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-family: 'Crimson Text', serif;
+            font-size: 15px;
+            color: var(--text-dark);
+            background: var(--light-cream);
+            outline: none;
+            resize: none;
+            transition: border-color 0.2s;
+            min-height: 48px;
+            max-height: 110px;
+        }
+
+        .modal-chat-input:focus { border-color: var(--gold); }
+        .modal-chat-input::placeholder { color: var(--text-light); }
+
+        .modal-send-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            color: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(232,103,26,0.3);
+        }
+
+        .modal-send-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(232,103,26,0.4); }
+        .modal-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Markdown answer styles */
+        .md-answer { font-family: 'Crimson Text', serif; font-size: 15px; color: var(--text-dark); line-height: 1.75; }
+        .md-answer p { margin: 0 0 10px; }
+        .md-answer p:last-child { margin-bottom: 0; }
+        .md-answer strong { color: var(--deep-maroon); font-weight: 600; }
+        .md-answer em { color: var(--text-medium); }
+        .md-answer h1, .md-answer h2, .md-answer h3 { font-family: 'Cinzel', serif; color: var(--deep-maroon); margin: 14px 0 8px; letter-spacing: 0.5px; }
+        .md-answer h1 { font-size: 16px; }
+        .md-answer h2 { font-size: 15px; }
+        .md-answer h3 { font-size: 13px; color: var(--saffron); letter-spacing: 1px; }
+        .md-answer ul, .md-answer ol { padding-left: 0; margin: 8px 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+        .md-answer ul li::before { content: '•'; color: var(--gold); font-weight: 700; margin-right: 8px; }
+        .md-answer ol { counter-reset: ol-counter; }
+        .md-answer ol li { counter-increment: ol-counter; display: flex; gap: 8px; }
+        .md-answer ol li::before { content: counter(ol-counter) '.'; color: var(--saffron); font-weight: 600; font-family: 'Inter', sans-serif; font-size: 13px; flex-shrink: 0; }
+        .md-answer li { display: flex; align-items: flex-start; line-height: 1.65; }
+        .md-answer blockquote { margin: 10px 0; padding: 10px 14px; background: var(--parchment); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; font-style: italic; color: var(--text-medium); }
+        .md-answer blockquote p { margin: 0; }
+        .md-answer hr { border: none; border-top: 1px solid var(--dark-parchment); margin: 12px 0; }
+        .md-answer code { background: var(--parchment); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+
+        /* ===================== CHAT PAGE ===================== */
+        .chat-page {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - var(--nav-height));
+            background: var(--light-cream);
+        }
+
+        .chat-page-header {
+            background: linear-gradient(135deg, #2c0a0a, #4a0e0e);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+            border-bottom: 1px solid rgba(201,160,39,0.2);
+        }
+
+        .chat-page-title {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            color: var(--cream);
+            letter-spacing: 1.5px;
+        }
+
+        .chat-page-sub {
+            font-family: 'Crimson Text', serif;
+            font-size: 13px;
+            color: var(--gold);
+            font-style: italic;
+            margin-top: 2px;
+            opacity: 0.85;
+        }
+
+        .chat-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .chat-sidebar {
+            width: 270px;
+            background: white;
+            border-right: 1px solid var(--dark-parchment);
+            overflow-y: auto;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-top {
+            background: linear-gradient(160deg, var(--deep-maroon), #7b1a1a);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-cover-art {
+            width: 90px;
+            height: 130px;
+            border-radius: 2px 6px 6px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            box-shadow: -2px 3px 12px rgba(0,0,0,0.45);
+            margin-bottom: 12px;
+        }
+
+        .sidebar-cover-om { font-size: 18px; color: var(--gold); }
+        .sidebar-cover-title { font-family: 'Cinzel', serif; font-size: 7px; color: var(--parchment); letter-spacing: 0.5px; line-height: 1.5; margin-top: 6px; }
+        .sidebar-book-meta { font-family: 'Crimson Text', serif; font-size: 13px; color: rgba(253,246,227,0.8); text-align: center; }
+
+        .chapters-section { padding: 16px 0; flex: 1; }
+
+        .chapters-header {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: var(--text-light);
+            padding: 0 18px 8px;
+            text-transform: uppercase;
+            display: none;
+        }
+
+        .chapter-item {
+            padding: 9px 18px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .chapter-item:hover { background: var(--cream); border-left-color: var(--gold); }
+        .chapter-item.active { background: var(--parchment); border-left-color: var(--saffron); }
+
+        .ch-num { font-size: 9px; color: var(--saffron); font-weight: 600; letter-spacing: 1px; font-family: 'Inter', sans-serif; }
+        .ch-name { font-family: 'Crimson Text', serif; font-size: 13px; color: var(--text-dark); line-height: 1.3; margin-top: 1px; }
+
+        .chat-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 28px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #fff 0%, var(--parchment) 100%);
+            border: 1px solid var(--dark-parchment);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .welcome-om { font-size: 36px; color: var(--gold); display: block; margin-bottom: 10px; }
+
+        .welcome-card h3 { font-family: 'Cinzel', serif; font-size: 17px; color: var(--deep-maroon); margin-bottom: 10px; }
+        .welcome-card p { font-family: 'Crimson Text', serif; font-size: 16px; color: var(--text-medium); line-height: 1.7; max-width: 500px; margin: 0 auto; }
+
+        .suggestion-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; justify-content: center; }
+
+        .chip {
+            background: white;
+            border: 1px solid var(--dark-parchment);
+            color: var(--text-medium);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .chip:hover { background: var(--saffron); color: white; border-color: var(--saffron); transform: translateY(-1px); }
+
+        .message { display: flex; flex-direction: column; max-width: 82%; }
+        .message.user { align-self: flex-end; }
+        .message.bot  { align-self: flex-start; }
+
+        .user-bubble {
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            color: white;
+            padding: 12px 18px;
+            border-radius: 18px 18px 4px 18px;
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .bot-card {
+            background: white;
+            border: 1px solid var(--dark-parchment);
+            border-radius: 4px 18px 18px 18px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(44,24,16,0.07);
+        }
+
+        .bot-card-header {
+            padding: 10px 16px;
+            background: var(--parchment);
+            font-size: 12px;
+            color: var(--text-medium);
+            font-family: 'Inter', sans-serif;
+            border-bottom: 1px solid var(--dark-parchment);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .thinking {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 14px 18px;
+            background: white;
+            border: 1px solid var(--dark-parchment);
+            border-radius: 4px 18px 18px 18px;
+            width: fit-content;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+
+        .chat-input-area {
+            padding: 16px 24px;
+            background: white;
+            border-top: 1px solid var(--dark-parchment);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1.5px solid var(--dark-parchment);
+            border-radius: 12px;
+            padding: 13px 18px;
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            color: var(--text-dark);
+            background: var(--light-cream);
+            outline: none;
+            resize: none;
+            transition: border-color 0.2s;
+            min-height: 50px;
+            max-height: 120px;
+        }
+
+        .chat-input:focus { border-color: var(--gold); }
+        .chat-input::placeholder { color: var(--text-light); }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--deep-saffron));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 3px 10px rgba(232,103,26,0.35);
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(232,103,26,0.45); }
+        .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .see-more-section { border-top: 1px solid var(--dark-parchment); margin-top: 4px; }
+
+        .see-more-btn {
+            width: 100%;
+            padding: 10px 18px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            color: var(--saffron);
+            font-weight: 600;
+            text-align: left;
+            letter-spacing: 0.3px;
+            transition: background 0.2s;
+        }
+
+        .see-more-btn:hover { background: var(--parchment); }
+
+        .action-btns { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--dark-parchment); }
+        .action-btn { background: none; border: 1px solid var(--dark-parchment); border-radius: 6px; padding: 5px 12px; font-size: 12px; color: var(--text-light); cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 5px; transition: all 0.2s; }
+        .action-btn:hover { background: var(--parchment); color: var(--text-medium); border-color: var(--gold); }
+
+        .error-bubble {
+            background: #fff0f0;
+            border: 1px solid #ffcccc;
+            border-radius: 4px 18px 18px 18px;
+            padding: 12px 18px;
+            font-family: 'Crimson Text', serif;
+            font-size: 15px;
+            color: #c0392b;
+        }
+
+        .markdown-body { font-family: 'Crimson Text', serif; font-size: 17px; color: var(--text-dark); line-height: 1.85; }
+        .markdown-body p { margin: 0 0 12px; }
+        .markdown-body p:last-child { margin-bottom: 0; }
+        .markdown-body strong { color: var(--deep-maroon); font-weight: 600; }
+        .markdown-body em { font-style: italic; color: #7a5c3a; }
+        .markdown-body hr { border: none; border-top: 1px solid var(--dark-parchment); margin: 14px 0; }
+        .markdown-body blockquote { margin: 10px 0; padding: 12px 16px; background: var(--light-cream); border-left: 4px solid var(--saffron); border-radius: 0 8px 8px 0; font-style: italic; color: var(--text-dark); }
+        .markdown-body blockquote p { margin: 0; }
+
+        /* ===================== MOBILE RESPONSIVE ===================== */
+        @media (max-width: 768px) {
+            :root { --nav-height: 56px; }
+
+            .top-nav { padding: 0 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .nav-brand { font-size: 12px; letter-spacing: 2px; }
+            .nav-om { font-size: 20px; }
+            .nav-links { margin-left: 8px; gap: 0; flex-shrink: 0; }
+            .nav-link { font-size: 9px; letter-spacing: 1px; padding: 7px 9px; }
+            .nav-divider { display: none; }
+
+            .home-hero { padding: 48px 20px 44px; }
+            .hero-om { font-size: 42px; }
+            .hero-title { font-size: 26px; letter-spacing: 4px; }
+            .hero-subtitle { font-size: 17px; margin-bottom: 28px; }
+            .hero-btns { flex-direction: column; align-items: center; gap: 12px; }
+            .hero-btn-primary, .hero-btn-secondary { width: 100%; max-width: 300px; padding: 14px 24px; }
+
+            .home-features { padding: 36px 16px; }
+            .features-grid { grid-template-columns: 1fr; gap: 16px; }
+            .feature-card { padding: 24px 20px; }
+
+            .home-verse { padding: 40px 20px; }
+            .home-verse-devanagari { font-size: 18px; }
+            .home-verse-text { font-size: 18px; }
+
+            .library-header { padding: 36px 20px 30px; }
+            .library-title { font-size: 24px; letter-spacing: 3px; }
+            .library-content { padding: 28px 16px 40px; }
+            .featured-book { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px; text-align: center; }
+            .book-cover-large { margin: 0 auto; }
+            .book-stats { justify-content: center; gap: 20px; }
+            .explore-btn { width: 100%; }
+            .books-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+            .videos-header { padding: 32px 16px 28px; }
+            .videos-title { font-size: 22px; letter-spacing: 3px; }
+            .videos-content { padding: 24px 16px 40px; }
+            .videos-grid { grid-template-columns: 1fr; gap: 16px; }
+            .videos-loading { grid-template-columns: 1fr; gap: 16px; }
+
+            .video-modal-overlay { padding: 0; align-items: flex-end; }
+            .video-modal { max-width: 100%; height: 92vh; max-height: 92vh; border-radius: 16px 16px 0 0; }
+
+            .chat-body { flex-direction: column; }
+            .chat-sidebar {
+                width: 100%;
+                max-height: 44px;
+                overflow: hidden;
+                border-right: none;
+                border-bottom: 1px solid var(--dark-parchment);
+                transition: max-height 0.3s ease;
+            }
+            .chat-sidebar.open { max-height: 320px; overflow-y: auto; }
+            .sidebar-top { display: none; }
+            .chapters-section { padding: 0; }
+            .chapters-header { display: block; padding: 12px 16px; background: var(--parchment); cursor: pointer; font-size: 11px; letter-spacing: 1px; color: var(--text-medium); }
+            .chapter-item { padding: 10px 16px; }
+            .chat-messages { padding: 16px; gap: 14px; }
+            .chat-input-bar { padding: 10px 12px; }
+            .welcome-card { padding: 20px 16px; }
+            .suggestion-chips { gap: 6px; }
+            .chip { font-size: 13px; padding: 7px 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 22px; letter-spacing: 2px; }
+            .nav-brand { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+    const { useState, useRef, useEffect, useCallback } = React;
+
+    // ── Constants ──────────────────────────────────────────────────────────
+    const GITA_CHAPTERS = [
+        { num: 1,  name: "Observing the Armies on the Battlefield" },
+        { num: 2,  name: "Contents of the Gita Summarized" },
+        { num: 3,  name: "Karma-yoga" },
+        { num: 4,  name: "Transcendental Knowledge" },
+        { num: 5,  name: "Karma-yoga — Action in Krishna Consciousness" },
+        { num: 6,  name: "Dhyana-yoga" },
+        { num: 7,  name: "Knowledge of the Absolute" },
+        { num: 8,  name: "Attaining the Supreme" },
+        { num: 9,  name: "The Most Confidential Knowledge" },
+        { num: 10, name: "The Opulence of the Absolute" },
+        { num: 11, name: "The Universal Form" },
+        { num: 12, name: "Devotional Service" },
+        { num: 13, name: "Nature, the Enjoyer, and Consciousness" },
+        { num: 14, name: "The Three Modes of Material Nature" },
+        { num: 15, name: "The Yoga of the Supreme Person" },
+        { num: 16, name: "The Divine and Demoniac Natures" },
+        { num: 17, name: "The Divisions of Faith" },
+        { num: 18, name: "Conclusion — The Perfection of Renunciation" },
+    ];
+
+    const API_URL = 'http://127.0.0.1:8000';
+    const GITA_GRADIENT    = "linear-gradient(160deg, #0d1b4b 0%, #1a3a8f 40%, #1565c0 70%, #0d47a1 100%)";
+    const KRISHNA_GRADIENT = "linear-gradient(160deg, #3d2d0a 0%, #7a5a14 60%, #a07820 100%)";
+
+    const COMING_SOON = [
+        { title: "Srimad Bhagavatam",          gradient: "linear-gradient(160deg, #4a0e0e 0%, #7b1a1a 100%)" },
+        { title: "Nectar of Devotion",          gradient: "linear-gradient(160deg, #1a3d1a 0%, #2d6a2d 100%)" },
+        { title: "Sri Isopanishad",             gradient: "linear-gradient(160deg, #2d1b4e 0%, #5b2d8e 100%)" },
+        { title: "Teachings of Lord Chaitanya", gradient: "linear-gradient(160deg, #1a2d4e 0%, #2d5b8e 100%)" },
+    ];
+
+    const SUGGESTIONS = [
+        "What is the nature of the soul?",
+        "Explain karma yoga",
+        "What does Krishna say about duty?",
+        "How does one attain liberation?",
+    ];
+
+    const VIDEO_CATEGORIES = [
+        { label: "Prabhupada Lectures", query: "Srila Prabhupada lecture Bhagavad Gita", icon: "🎙️" },
+        { label: "Morning Walks",        query: "Srila Prabhupada morning walk",          icon: "🌅" },
+        { label: "Kirtan & Bhajan",      query: "ISKCON kirtan Hare Krishna bhajan",      icon: "🎵" },
+        { label: "Srimad Bhagavatam",    query: "ISKCON Srimad Bhagavatam class",         icon: "📖" },
+        { label: "Philosophy",           query: "ISKCON Vedic philosophy lecture",         icon: "🧘" },
+        { label: "Stories of Krishna",   query: "ISKCON Krishna stories pastimes",         icon: "✨" },
+    ];
+
+    const FEATURED_VIDEOS = [
+        {
+            id:          "SGvik4_4JrQ",
+            startTime:   52,
+            title:       "Bhagavad Gita Ch. 3 — Karma Yoga (Part 1)",
+            channel:     "Pratap Rudra Prabhu",
+            description: "An in-depth exploration of Karma Yoga — the path of selfless action — from the third chapter of the Bhagavad Gita.",
+            thumbnail:   "https://img.youtube.com/vi/SGvik4_4JrQ/mqdefault.jpg",
+            url:         "https://www.youtube.com/watch?v=SGvik4_4JrQ&t=52s",
+        },
+        {
+            id:          "oXpsH7dzL8U",
+            startTime:   1423,
+            title:       "Damodar Lila Katha",
+            channel:     "Pratap Rudra Prabhu",
+            description: "The sacred stories and pastimes of Lord Damodara — a devotional narration of Krishna's childhood leelas with deep spiritual insight.",
+            thumbnail:   "https://img.youtube.com/vi/oXpsH7dzL8U/mqdefault.jpg",
+            url:         "https://www.youtube.com/watch?v=oXpsH7dzL8U&t=1423s",
+        },
+        {
+            id:          "e2_eFTB76sM",
+            startTime:   0,
+            title:       "In Conversation: Kirtan, Community, and Miracles with Visvambhar Sheth",
+            channel:     "Dr Raj Hegde (Nilambara Das)",
+            description: "A heartfelt conversation on kirtan, community, and spiritual miracles with Visvambhar Sheth.",
+            thumbnail:   "https://img.youtube.com/vi/e2_eFTB76sM/mqdefault.jpg",
+            url:         "https://www.youtube.com/watch?v=e2_eFTB76sM",
+        },
+    ];
+
+    // ── Top Nav ────────────────────────────────────────────────────────────
+    function TopNav({ page, onNavigate }) {
+        return (
+            <nav className="top-nav">
+                <div className="nav-logo" onClick={() => onNavigate('home')}>
+                    <span className="nav-om">ॐ</span>
+                    <span className="nav-brand">THE BHAKTI RAS</span>
+                </div>
+                <div className="nav-links">
+                    <div className="nav-divider" />
+                    {[
+                        { id: 'home',    label: 'HOME'          },
+                        { id: 'library', label: 'BOOKS'         },
+                        { id: 'videos',  label: 'VIDEOS'        },
+                        { id: 'chat',    label: 'ASK THE GITA'  },
+                    ].map(n => (
+                        <button
+                            key={n.id}
+                            className={`nav-link ${page === n.id ? 'active' : ''}`}
+                            onClick={() => onNavigate(n.id)}
+                        >
+                            {n.label}
+                        </button>
+                    ))}
+                </div>
+            </nav>
+        );
+    }
+
+    // ── Home Page ──────────────────────────────────────────────────────────
+    function HomePage({ onNavigate }) {
+        return (
+            <div>
+                {/* Hero */}
+                <div className="home-hero">
+                    <span className="hero-om">ॐ</span>
+                    <h1 className="hero-title">THE BHAKTI RAS</h1>
+                    <div className="hero-divider" />
+                    <p className="hero-subtitle">
+                        Your complete digital sanctuary for Vedic wisdom —
+                        sacred books, ISKCON videos, and answers from the Gita.
+                    </p>
+                    <div className="hero-btns">
+                        <button className="hero-btn-primary" onClick={() => onNavigate('library')}>
+                            EXPLORE BOOKS
+                        </button>
+                        <button className="hero-btn-secondary" onClick={() => onNavigate('videos')}>
+                            WATCH VIDEOS
+                        </button>
+                    </div>
+                </div>
+
+                {/* Feature cards */}
+                <div className="home-features">
+                    <p className="features-label">✦ &nbsp; What you can do</p>
+                    <div className="features-grid">
+                        <div className="feature-card" onClick={() => onNavigate('chat')}>
+                            <span className="feature-icon">🙏</span>
+                            <div>
+                                <div className="feature-label">Wisdom on Demand</div>
+                                <div className="feature-title">Ask the Gita</div>
+                            </div>
+                            <p className="feature-desc">
+                                Seek guidance directly from the Bhagavad Gita. Ask any question and explore Srila Prabhupada's purports, verse by verse.
+                            </p>
+                            <div className="feature-cta">ASK NOW <span>›</span></div>
+                        </div>
+
+                        <div className="feature-card" onClick={() => onNavigate('videos')}>
+                            <span className="feature-icon">🎬</span>
+                            <div>
+                                <div className="feature-label">Videos</div>
+                                <div className="feature-title">ISKCON Video Library</div>
+                            </div>
+                            <p className="feature-desc">
+                                Browse lectures from senior devotees, kirtans, Srimad Bhagavatam classes, and morning walks — curated for sincere seekers.
+                            </p>
+                            <div className="feature-cta">WATCH VIDEOS <span>›</span></div>
+                        </div>
+
+                        <div className="feature-card" onClick={() => onNavigate('library')}>
+                            <span className="feature-icon">📚</span>
+                            <div>
+                                <div className="feature-label">Library</div>
+                                <div className="feature-title">Sacred Books</div>
+                            </div>
+                            <p className="feature-desc">
+                                Explore sacred Vedic scriptures — Bhagavad Gita, Srimad Bhagavatam, and more — with Sanskrit, translation, and Srila Prabhupada's purports.
+                            </p>
+                            <div className="feature-cta">BROWSE BOOKS <span>›</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Featured verse */}
+                <div className="home-verse">
+                    <p className="home-verse-label">✦ &nbsp; VERSE OF THE DAY &nbsp; ✦</p>
+                    <div className="home-verse-devanagari">
+                        कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br/>
+                        मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥
+                    </div>
+                    <p className="home-verse-text">
+                        "You have a right to perform your prescribed duties, but you are not
+                        entitled to the fruits of your actions. Never consider yourself the cause
+                        of the results of your activities, and never be attached to not doing your duty."
+                    </p>
+                    <div className="home-verse-cite">BHAGAVAD GITA 2.47</div>
+                </div>
+            </div>
+        );
+    }
+
+    // ── Library Page ───────────────────────────────────────────────────────
+    function LibraryPage({ onOpenGita, onOpenKrishna }) {
+        return (
+            <div>
+                <div className="library-header">
+                    <span className="om-symbol">ॐ</span>
+                    <h1 className="library-title">SACRED TEXTS</h1>
+                    <div className="gold-divider" />
+                    <p className="library-subtitle">Explore the Timeless Wisdom of Vedic Literature</p>
+                </div>
+
+                <div className="library-content">
+                    <p className="section-label">✦ &nbsp; Featured Scriptures</p>
+
+                    <div className="featured-book">
+                        <div className="book-cover-large" style={{ background: GITA_GRADIENT }} onClick={onOpenGita}>
+                            <div className="cover-om">ॐ</div>
+                            <div className="cover-line" />
+                            <div className="cover-title">BHAGAVAD<br/>GITA<br/>AS IT IS</div>
+                            <div className="cover-author">
+                                His Divine Grace<br/>
+                                A.C. Bhaktivedanta<br/>
+                                Swami Prabhupada
+                            </div>
+                            <div className="cover-ornament">✦</div>
+                        </div>
+
+                        <div className="featured-book-info">
+                            <h1>Bhagavad Gita As It Is</h1>
+                            <p className="author">His Divine Grace A.C. Bhaktivedanta Swami Prabhupada</p>
+
+                            <div className="book-stats">
+                                <div><div className="stat-number">18</div><div className="stat-label">Chapters</div></div>
+                                <div><div className="stat-number">700</div><div className="stat-label">Verses</div></div>
+                                <div><div className="stat-number">1968</div><div className="stat-label">Published</div></div>
+                            </div>
+
+                            <p className="book-description">
+                                The Bhagavad-gītā is spoken directly by the Supreme Personality of Godhead,
+                                Lord Śrī Kṛṣṇa. This definitive edition presents each verse with original Sanskrit,
+                                transliteration, word-for-word meanings, translation, and elaborate purport by
+                                Srila Prabhupada — the foremost authority on Vedic wisdom.
+                            </p>
+
+                            <button className="explore-btn" onClick={onOpenGita}>OPEN &amp; EXPLORE ›</button>
+                        </div>
+                    </div>
+
+                    <div className="featured-book" style={{ marginTop: '40px' }}>
+                        <div className="book-cover-large" style={{ background: KRISHNA_GRADIENT }} onClick={onOpenKrishna}>
+                            <div className="cover-om">ॐ</div>
+                            <div className="cover-line" />
+                            <div className="cover-title">KRISHNA<br/>THE SUPREME<br/>PERSONALITY</div>
+                            <div className="cover-author">
+                                His Divine Grace<br/>
+                                A.C. Bhaktivedanta<br/>
+                                Swami Prabhupada
+                            </div>
+                            <div className="cover-ornament">✦</div>
+                        </div>
+
+                        <div className="featured-book-info">
+                            <h1>Krishna, The Supreme Personality of Godhead</h1>
+                            <p className="author">His Divine Grace A.C. Bhaktivedanta Swami Prabhupada</p>
+
+                            <div className="book-stats">
+                                <div><div className="stat-number">90</div><div className="stat-label">Chapters</div></div>
+                                <div><div className="stat-number">1970</div><div className="stat-label">Published</div></div>
+                            </div>
+
+                            <p className="book-description">
+                                A complete narration of the transcendental pastimes of Lord Kṛṣṇa — from His
+                                divine advent in Mathurā to His glorious activities in Vṛndāvana and Dvārakā.
+                                Based on the Tenth Canto of Śrīmad-Bhāgavatam, this book reveals the supreme
+                                personality of the Absolute Truth through His intimate relationships with devotees.
+                            </p>
+
+                            <button className="explore-btn" style={{ background: KRISHNA_GRADIENT }} onClick={onOpenKrishna}>OPEN &amp; EXPLORE ›</button>
+                        </div>
+                    </div>
+
+                    <p className="section-label">✦ &nbsp; Coming Soon</p>
+                    <div className="books-grid">
+                        {COMING_SOON.map(b => (
+                            <div key={b.title} className="book-card">
+                                <div className="book-cover-small" style={{ background: b.gradient }}>
+                                    <div style={{ fontSize: '22px', color: 'rgba(201,160,39,0.7)' }}>ॐ</div>
+                                    <div style={{ fontFamily: 'Cinzel, serif', fontSize: '8px', color: '#F5E6C8', marginTop: '8px', letterSpacing: '0.5px', lineHeight: '1.5' }}>
+                                        {b.title.toUpperCase()}
+                                    </div>
+                                    <div className="coming-soon-overlay">
+                                        <span className="coming-soon-badge">COMING SOON</span>
+                                    </div>
+                                </div>
+                                <div className="book-card-title">{b.title}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    // ── Videos Page ────────────────────────────────────────────────────────
+    function FormattedAnswer({ text }) {
+        if (!text) return null;
+        const safeText = Array.isArray(text) ? text.join('\n\n') : String(text);
+        const html = marked.parse(safeText, { breaks: true })
+            .replace(/<a /g, '<a target="_blank" rel="noopener noreferrer" ');
+        return (
+            <div
+                className="md-answer"
+                dangerouslySetInnerHTML={{ __html: html }}
+            />
+        );
+    }
+
+    const VIDEO_SUGGESTIONS = [
+        "Summarise this video",
+        "What is the main teaching?",
+        "What did the speaker say about karma?",
+        "Explain the key points simply",
+    ];
+
+    function VideoModal({ video, onClose }) {
+        const [messages, setMessages] = useState([]);
+        const [input, setInput]       = useState('');
+        const [thinking, setThinking] = useState(false);
+        const endRef = useRef(null);
+
+        useEffect(() => {
+            function onKey(e) { if (e.key === 'Escape') onClose(); }
+            document.addEventListener('keydown', onKey);
+            return () => document.removeEventListener('keydown', onKey);
+        }, [onClose]);
+
+        useEffect(() => {
+            endRef.current?.scrollIntoView({ behavior: 'smooth' });
+        }, [messages, thinking]);
+
+        async function send(text) {
+            const q = (text || input).trim();
+            if (!q || thinking) return;
+            setMessages(p => [...p, { type: 'user', text: q }]);
+            setInput('');
+            setThinking(true);
+            try {
+                const res  = await fetch(`${API_URL}/chat/video`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ video_id: video.id, question: q }),
+                });
+                const data = await res.json();
+                setThinking(false);
+                setMessages(p => [...p, { type: 'bot', text: data.answer, source: data.source, timestamps: data.timestamps || [] }]);
+            } catch {
+                setThinking(false);
+                setMessages(p => [...p, { type: 'bot', text: 'Sorry, I could not connect to the server. Make sure the backend is running.', timestamps: [] }]);
+            }
+        }
+
+        function handleKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); send(); }
+        }
+
+        return (
+            <div className="video-modal-overlay" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+                <div className="video-modal" onClick={e => e.stopPropagation()}>
+
+                    {/* TOP: Video preview card */}
+                    <div className="modal-video-card">
+                        {video.thumbnail
+                            ? <img className="modal-thumb" src={video.thumbnail} alt={video.title} />
+                            : <div className="modal-thumb-placeholder">ॐ</div>
+                        }
+                        <div className="modal-video-meta">
+                            <div className="modal-video-title">{video.title}</div>
+                            <div className="modal-channel">{video.channel}</div>
+                            <a className="modal-yt-link" href={video.url} target="_blank" rel="noopener noreferrer">
+                                ▶ Watch on YouTube
+                            </a>
+                        </div>
+                        <button className="modal-close" onClick={onClose}>✕</button>
+                    </div>
+
+                    {/* Chat header */}
+                    <div className="modal-chat-header">
+                        <span className="modal-chat-title">ASK THIS VIDEO</span>
+                        <span style={{ color: 'var(--dark-parchment)' }}>·</span>
+                        <span className="modal-chat-sub">Ask questions, get summaries, explore key teachings</span>
+                    </div>
+
+                    {/* Messages */}
+                    <div className="modal-chat-messages">
+                        {messages.length === 0 && (
+                            <div className="modal-welcome">
+                                <span className="modal-welcome-om">ॐ</span>
+                                <h4>Chat with this lecture</h4>
+                                <p>
+                                    Ask anything about what was said — get summaries, explanations of key
+                                    concepts, or find specific teachings with timestamps.
+                                </p>
+                                <div className="suggestion-chips" style={{ marginTop: '16px' }}>
+                                    {VIDEO_SUGGESTIONS.map(s => (
+                                        <button key={s} type="button" className="chip" onClick={e => { e.preventDefault(); e.stopPropagation(); send(s); }}>{s}</button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {messages.map((m, i) =>
+                            m.type === 'user'
+                                ? <div key={i} className="modal-msg-user">{m.text}</div>
+                                : <div key={i} className="modal-msg-bot">
+                                    {m.source && (
+                                        <div style={{ fontSize: '11px', fontFamily: 'Inter, sans-serif', fontWeight: '600', letterSpacing: '1px', marginBottom: '10px', color: m.source === 'web' ? 'var(--saffron)' : 'var(--gold)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                            {m.source === 'web' ? '🌐 From web search' : '📼 From lecture transcript'}
+                                        </div>
+                                    )}
+                                    <FormattedAnswer text={m.text} />
+                                  </div>
+                        )}
+
+                        {thinking && (
+                            <div className="modal-msg-thinking">
+                                <div className="dot" /><div className="dot" /><div className="dot" />
+                            </div>
+                        )}
+                        <div ref={endRef} />
+                    </div>
+
+                    {/* Suggested questions — always visible */}
+                    {messages.length > 0 && (
+                        <div style={{ padding: '10px 16px', borderTop: '1px solid var(--dark-parchment)', background: 'var(--cream)', flexShrink: 0, display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                            {VIDEO_SUGGESTIONS.map(s => (
+                                <button key={s} type="button" className="chip" onClick={e => { e.preventDefault(); e.stopPropagation(); send(s); }}>{s}</button>
+                            ))}
+                        </div>
+                    )}
+
+                    {/* Input */}
+                    <div className="modal-chat-input-area">
+                        <textarea
+                            className="modal-chat-input"
+                            placeholder="Ask anything about this lecture…"
+                            value={input}
+                            onChange={e => setInput(e.target.value)}
+                            onKeyDown={handleKey}
+                            rows={1}
+                        />
+                        <button
+                            type="button"
+                            className="modal-send-btn"
+                            onClick={e => { e.stopPropagation(); send(); }}
+                            disabled={!input.trim() || thinking}
+                        >›</button>
+                    </div>
+
+                </div>
+            </div>
+        );
+    }
+
+    function VideosSkeleton() {
+        return (
+            <div className="videos-loading">
+                {[...Array(6)].map((_, i) => (
+                    <div key={i} className="video-skeleton">
+                        <div className="skeleton-thumb" />
+                        <div className="skeleton-text">
+                            <div className="skeleton-line" style={{ width: '90%' }} />
+                            <div className="skeleton-line" style={{ width: '65%' }} />
+                            <div className="skeleton-line" style={{ width: '40%', height: '10px' }} />
+                        </div>
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    function VideosPage() {
+        const [query, setQuery]             = useState('');
+        const [videos, setVideos]           = useState([]);
+        const [loading, setLoading]         = useState(false);
+        const [searched, setSearched]       = useState(false);
+        const [error, setError]             = useState('');
+        const [activeModal, setModal]       = useState(null);
+        const [activeCategory, setCat]      = useState(null);
+        const [tab, setTab]                 = useState('library');   // 'search' | 'library'
+        const isAdmin = new URLSearchParams(window.location.search).get('admin') === 'true';
+        const [libraryVideos, setLibrary]   = useState([]);
+        const [playlistUrl, setPlaylistUrl] = useState('');
+        const [addOpen, setAddOpen]         = useState(false);
+        const [ingesting, setIngesting]     = useState(false);
+        const [ingestStatus, setIngestStatus] = useState('');
+        const [openFolders, setOpenFolders] = useState({});
+        const [showAllFolders, setShowAllFolders] = useState({});
+        const [visibleFolderCount, setVisibleFolderCount] = useState(5);
+        const inputRef = useRef(null);
+
+        React.useEffect(() => { loadLibrary(); }, []);
+
+        async function loadLibrary() {
+            try {
+                const res  = await fetch(`${API_URL}/library/videos`);
+                const data = await res.json();
+                setLibrary(data.videos || []);
+            } catch {}
+        }
+
+        async function handleAddPlaylist(e) {
+            e.preventDefault();
+            if (!playlistUrl.trim()) return;
+            setIngesting(true);
+            setIngestStatus('Fetching videos from playlist…');
+            try {
+                const res  = await fetch(`${API_URL}/ingest/playlist`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: playlistUrl.trim() }),
+                });
+                const data = await res.json();
+                if (data.error) {
+                    setIngestStatus('Error: ' + data.error);
+                } else {
+                    setIngestStatus(`Done! ${data.ok} video${data.ok !== 1 ? 's' : ''} added${data.failed ? `, ${data.failed} skipped (no captions)` : ''}.`);
+                    setPlaylistUrl('');
+                    await loadLibrary();
+                    setTab('library');
+                }
+            } catch {
+                setIngestStatus('Could not connect to backend.');
+            }
+            setIngesting(false);
+        }
+
+        async function searchVideos(q) {
+            if (!q.trim()) return;
+            setLoading(true);
+            setSearched(true);
+            setError('');
+            setVideos([]);
+            try {
+                const res  = await fetch(`${API_URL}/search/videos?q=${encodeURIComponent(q)}`);
+                const data = await res.json();
+                if (data.error) { setError(data.error); }
+                else { setVideos(data.videos || []); }
+            } catch {
+                setError('Could not connect to the backend. Make sure the server is running.');
+            }
+            setLoading(false);
+        }
+
+        function handleSearch(e) {
+            e.preventDefault();
+            setTab('library');
+        }
+
+        function handleCategory(cat) {
+            setCat(cat.label);
+            setQuery(cat.label);
+            searchVideos(cat.query);
+        }
+
+        const _q = query.trim().toLowerCase();
+        const filteredLibrary = _q
+            ? libraryVideos.filter(v =>
+                (v.title || '').toLowerCase().includes(_q) ||
+                (v.description || '').toLowerCase().includes(_q))
+            : libraryVideos;
+
+        // Group by playlist_title
+        const folderMap = {};
+        for (const v of filteredLibrary) {
+            const key = v.playlist_title || 'Uncategorized';
+            if (!folderMap[key]) folderMap[key] = [];
+            folderMap[key].push(v);
+        }
+        const folders = Object.entries(folderMap).sort(([a], [b]) => {
+            if (a === 'Uncategorized') return 1;
+            if (b === 'Uncategorized') return -1;
+            return a.localeCompare(b);
+        });
+
+        function toggleFolder(name) {
+            setOpenFolders(prev => ({ ...prev, [name]: !(prev[name] !== false) }));
+        }
+        function isFolderOpen(name) {
+            return openFolders[name] !== false;
+        }
+
+        return (
+            <div className="videos-page">
+                {activeModal && <VideoModal video={activeModal} onClose={() => setModal(null)} />}
+
+                {/* Header + search */}
+                <div className="videos-header">
+                    <h1 className="videos-title">ISKCON LECTURE VIDEOS</h1>
+                    <p className="videos-subtitle">Lectures, Kirtan, Morning Walks & More</p>
+
+                    <form className="video-search-bar" onSubmit={handleSearch}>
+                        <input
+                            ref={inputRef}
+                            className="video-search-input"
+                            placeholder="Search lectures, kirtan, Prabhupada classes…"
+                            value={query}
+                            onChange={e => { setQuery(e.target.value); setTab('library'); }}
+                        />
+                        <button type="submit" className="video-search-btn">⌕</button>
+                    </form>
+                </div>
+
+                <div className="videos-content">
+
+                    {/* Tab bar */}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px', borderBottom: '1px solid rgba(201,160,39,0.2)', paddingBottom: '12px' }}>
+                        <span style={{ fontFamily: 'Cinzel, serif', fontSize: '11px', letterSpacing: '3px', color: 'var(--gold)', borderBottom: '2px solid var(--gold)', paddingBottom: '4px' }}>
+                            MY LIBRARY {libraryVideos.length > 0 && <span style={{ color: 'var(--saffron)' }}>({libraryVideos.length})</span>}
+                        </span>
+                        <div style={{ flex: 1 }} />
+                        {isAdmin && (
+                            <button
+                                onClick={() => { setAddOpen(o => !o); setIngestStatus(''); }}
+                                style={{ background: 'var(--deep-maroon)', border: '1px solid var(--gold)', borderRadius: '4px', color: 'var(--gold)', fontFamily: 'Cinzel, serif', fontSize: '10px', letterSpacing: '2px', padding: '6px 14px', cursor: 'pointer' }}
+                            >
+                                + ADD PLAYLIST
+                            </button>
+                        )}
+                    </div>
+
+                    {/* Add Playlist panel */}
+                    {addOpen && (
+                        <div style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(201,160,39,0.3)', borderRadius: '8px', padding: '20px', marginBottom: '28px' }}>
+                            <p style={{ fontFamily: 'Crimson Text, serif', color: 'var(--parchment)', marginBottom: '12px', fontSize: '15px' }}>
+                                Paste a YouTube playlist or video URL — transcripts will be downloaded automatically.
+                            </p>
+                            <form onSubmit={handleAddPlaylist} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                <input
+                                    value={playlistUrl}
+                                    onChange={e => setPlaylistUrl(e.target.value)}
+                                    placeholder="https://youtube.com/playlist?list=…"
+                                    disabled={ingesting}
+                                    style={{ flex: 1, minWidth: '260px', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(201,160,39,0.4)', borderRadius: '4px', color: 'var(--cream)', padding: '10px 14px', fontFamily: 'Inter, sans-serif', fontSize: '13px' }}
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={ingesting || !playlistUrl.trim()}
+                                    style={{ background: ingesting ? 'rgba(201,160,39,0.3)' : 'var(--gold)', color: 'var(--deep-maroon)', border: 'none', borderRadius: '4px', padding: '10px 20px', fontFamily: 'Cinzel, serif', fontSize: '11px', letterSpacing: '2px', cursor: ingesting ? 'wait' : 'pointer', fontWeight: '700' }}
+                                >
+                                    {ingesting ? 'INGESTING…' : 'INGEST'}
+                                </button>
+                            </form>
+                            {ingestStatus && (
+                                <p style={{ marginTop: '10px', fontFamily: 'Inter, sans-serif', fontSize: '13px', color: ingestStatus.startsWith('Error') ? '#e57373' : 'var(--saffron)' }}>
+                                    {ingestStatus}
+                                </p>
+                            )}
+                        </div>
+                    )}
+
+                    {/* ── LIBRARY ── */}
+                    {libraryVideos.length === 0
+                        ? <div className="videos-empty">
+                            <span className="videos-empty-icon">📂</span>
+                            <div className="videos-empty-title">Your library is empty</div>
+                            <p className="videos-empty-text">Click <strong>+ ADD PLAYLIST</strong> above and paste a YouTube playlist URL to ingest videos with transcripts.</p>
+                          </div>
+                        : filteredLibrary.length === 0
+                            ? <div className="videos-empty">
+                                <span className="videos-empty-icon">🔍</span>
+                                <div className="videos-empty-title">No videos found</div>
+                                <p className="videos-empty-text">No videos match "{query}"</p>
+                              </div>
+                            : <div>
+                                {folders.slice(0, visibleFolderCount).map(([folderName, folderVideos]) => (
+                                    <div key={folderName} style={{ marginBottom: '32px' }}>
+                                        <div
+                                            onClick={() => toggleFolder(folderName)}
+                                            style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', marginBottom: '16px', padding: '10px 14px', background: 'rgba(201,160,39,0.08)', border: '1px solid rgba(201,160,39,0.2)', borderRadius: '6px', userSelect: 'none' }}
+                                        >
+                                            <span style={{ fontSize: '16px' }}>{isFolderOpen(folderName) ? '📂' : '📁'}</span>
+                                            <span style={{ fontFamily: 'Cinzel, serif', fontSize: '12px', letterSpacing: '2px', color: 'var(--gold)', flex: 1 }}>{folderName}</span>
+                                            <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '11px', color: 'var(--saffron)' }}>{folderVideos.length} video{folderVideos.length !== 1 ? 's' : ''}</span>
+                                            <span style={{ color: 'var(--gold)', fontSize: '12px' }}>{isFolderOpen(folderName) ? '▲' : '▼'}</span>
+                                            {isAdmin && (
+                                                <button
+                                                    onClick={async e => {
+                                                        e.stopPropagation();
+                                                        if (!confirm(`Delete entire folder "${folderName}" (${folderVideos.length} videos)?`)) return;
+                                                        await fetch(`${API_URL}/library/playlist?playlist_title=${encodeURIComponent(folderName)}`, { method: 'DELETE' });
+                                                        await loadLibrary();
+                                                    }}
+                                                    style={{ background: 'rgba(180,30,30,0.85)', border: 'none', borderRadius: '4px', color: 'white', fontSize: '11px', padding: '3px 8px', cursor: 'pointer' }}
+                                                >
+                                                    ✕ Delete Folder
+                                                </button>
+                                            )}
+                                        </div>
+                                        {isFolderOpen(folderName) && (() => {
+                                            const showAll = showAllFolders[folderName];
+                                            const visible = showAll ? folderVideos : folderVideos.slice(0, 3);
+                                            return <>
+                                                <div className="videos-grid">
+                                                    {visible.map(v => (
+                                                        <div key={v.id} className="video-card" onClick={() => setModal(v)} style={{ position: 'relative' }}>
+                                                            {isAdmin && (
+                                                                <button
+                                                                    onClick={async e => {
+                                                                        e.stopPropagation();
+                                                                        if (!confirm(`Delete "${v.title}"?`)) return;
+                                                                        await fetch(`${API_URL}/library/videos/${v.id}`, { method: 'DELETE' });
+                                                                        await loadLibrary();
+                                                                    }}
+                                                                    style={{ position: 'absolute', top: '6px', right: '6px', zIndex: 10, background: 'rgba(180,30,30,0.85)', border: 'none', borderRadius: '4px', color: 'white', fontSize: '11px', padding: '3px 8px', cursor: 'pointer' }}
+                                                                >
+                                                                    ✕
+                                                                </button>
+                                                            )}
+                                                            <div className="video-thumb-wrap">
+                                                                <img className="video-thumb" src={v.thumbnail} alt={v.title} loading="lazy" />
+                                                                <div className="video-play-overlay"><div className="play-icon">▶</div></div>
+                                                            </div>
+                                                            <div className="video-info">
+                                                                <div className="video-title">{v.title}</div>
+                                                                <div className="video-channel">{v.channel}</div>
+                                                                {v.description && <div className="video-desc">{v.description}</div>}
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                                {folderVideos.length > 3 && (
+                                                    <button
+                                                        onClick={() => setShowAllFolders(p => ({ ...p, [folderName]: !showAll }))}
+                                                        style={{ marginTop: '12px', background: 'none', border: '1px solid rgba(201,160,39,0.4)', borderRadius: '4px', color: 'var(--gold)', fontFamily: 'Cinzel, serif', fontSize: '10px', letterSpacing: '2px', padding: '7px 18px', cursor: 'pointer' }}
+                                                    >
+                                                        {showAll ? 'SHOW LESS' : `SHOW ALL ${folderVideos.length} VIDEOS`}
+                                                    </button>
+                                                )}
+                                            </>;
+                                        })()}
+                                    </div>
+                                ))}
+                                {folders.length > visibleFolderCount && (
+                                    <button
+                                        onClick={() => setVisibleFolderCount(c => c + 5)}
+                                        style={{ display: 'block', width: '100%', marginTop: '8px', background: 'none', border: '1px solid rgba(201,160,39,0.4)', borderRadius: '4px', color: 'var(--gold)', fontFamily: 'Cinzel, serif', fontSize: '10px', letterSpacing: '2px', padding: '10px', cursor: 'pointer' }}
+                                    >
+                                        LOAD MORE PLAYLISTS ({folders.length - visibleFolderCount} remaining)
+                                    </button>
+                                )}
+                              </div>
+                    }
+
+                </div>
+            </div>
+        );
+    }
+
+    // ── Chat Components ────────────────────────────────────────────────────
+    function ThinkingBubble() {
+        return (
+            <div className="message bot">
+                <div className="thinking">
+                    <div className="dot" /><div className="dot" /><div className="dot" />
+                </div>
+            </div>
+        );
+    }
+
+    function ReferencedVerses({ matches, mainCitation }) {
+        const [open, setOpen] = React.useState(false);
+        if (!matches || matches.length === 0) return null;
+        return (
+            <div style={{ borderTop: '1px solid var(--dark-parchment)', marginTop: '4px' }}>
+                <button
+                    onClick={() => setOpen(o => !o)}
+                    style={{ width: '100%', background: 'none', border: 'none', padding: '10px 18px', cursor: 'pointer', textAlign: 'left', fontSize: '11px', fontWeight: '600', color: 'var(--text-light)', fontFamily: 'Inter, sans-serif', letterSpacing: '1px', textTransform: 'uppercase', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                >
+                    <span>Related Verses</span>
+                    <span>{open ? '▲' : '▼'}</span>
+                </button>
+                {open && (
+                    <div style={{ padding: '0 18px 14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        {matches.slice(0, 5).map((m, i) => {
+                            const isMain = mainCitation && mainCitation.includes(`${m.chapter}.${m.verse}`);
+                            return (
+                                <div key={i} style={{ padding: '12px 14px', background: isMain ? 'var(--parchment)' : 'var(--light-cream)', border: `1px solid ${isMain ? 'var(--gold)' : 'var(--dark-parchment)'}`, borderRadius: '8px' }}>
+                                    <div style={{ fontSize: '11px', fontWeight: '600', color: isMain ? 'var(--gold)' : 'var(--saffron)', fontFamily: 'Inter, sans-serif', letterSpacing: '0.5px', marginBottom: '6px' }}>
+                                        BG {m.chapter}.{m.verse} {isMain ? '★ Main' : ''}
+                                        {m.score != null && <span style={{ fontWeight: '400', color: 'var(--text-light)', marginLeft: '8px' }}>score: {m.score}</span>}
+                                    </div>
+                                    <div style={{ fontFamily: 'Crimson Text, serif', fontSize: '15px', color: 'var(--text-dark)', lineHeight: '1.7', fontStyle: 'italic' }}>
+                                        "{m.translation}"
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+            </div>
+        );
+    }
+
+    function renderSummaryInline(text) {
+        // Match full citation blocks like (BG 5.42, BG 7.1) or (BG 5.42) and **bold**
+        const parts = text.split(/(\([^)]*BG[^)]*\)|\*\*[^*]+\*\*)/g);
+        return parts.map((part, i) => {
+            if (/^\([^)]*BG[^)]*\)$/.test(part)) {
+                // Extract each individual ref from the block
+                const inner = part.replace(/[()]/g, '');
+                const refs = inner.split(',').map(seg => {
+                    const m = seg.trim().match(/(?:BG\s*)?(\d+[\.\d–\-]*\d*)/);
+                    return m ? 'BG ' + m[1] : null;
+                }).filter(Boolean);
+                return (
+                    <span key={i} style={{ display: 'inline-flex', gap: '4px', margin: '0 3px', verticalAlign: 'middle' }}>
+                        {refs.map((ref, j) => (
+                            <span key={j} style={{ display: 'inline-block', background: 'var(--saffron)', color: 'white', fontSize: '11px', fontWeight: '700', fontFamily: 'Inter, sans-serif', letterSpacing: '0.5px', padding: '2px 9px', borderRadius: '20px', lineHeight: '1.6' }}>{ref}</span>
+                        ))}
+                    </span>
+                );
+            }
+            if (/^\*\*[^*]+\*\*$/.test(part)) {
+                return <strong key={i} style={{ color: 'var(--text-dark)', fontWeight: '700' }}>{part.slice(2, -2)}</strong>;
+            }
+            return part;
+        });
+    }
+
+    function renderSummary(text) {
+        // Protect all periods inside any (...BG...) parenthetical before splitting sentences
+        const protected_ = text.replace(/\(([^)]*BG[^)]*)\)/g, m => m.replace(/\./g, '§'));
+        const sentences = protected_.split(/(?<=\.)\s+(?=[A-Z])/).map(s => s.replace(/§/g, '.'));
+        const filtered = sentences.filter(s => s.trim());
+        return (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+                {filtered.map((s, i) => (
+                    <div key={i}>
+                        <p style={{ margin: '0', padding: '12px 0', fontFamily: 'Crimson Text, serif', fontSize: '19px', color: 'var(--text-dark)', lineHeight: '1.85', letterSpacing: '0.2px' }}>
+                            {renderSummaryInline(s.trim())}
+                        </p>
+                        {i < filtered.length - 1 && (
+                            <div style={{ height: '1px', background: 'linear-gradient(90deg, var(--saffron) 0%, transparent 60%)', opacity: '0.25' }} />
+                        )}
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    function BotMessage({ answer, matches, mode, onRelated }) {
+        const [copied, setCopied] = React.useState(false);
+        const [showMore, setShowMore] = React.useState(false);
+        const direct = mode === 'verse' || mode === 'keyword';
+        const allMatches = matches || [];
+        const summary = answer && answer.summary ? answer.summary : '';
+        const copyText = (summary ? summary + '\n\n' : '') + allMatches.map(m => `BG ${m.chapter}.${m.verse}: ${m.translation}`).join('\n\n');
+
+        function handleCopy() {
+            navigator.clipboard.writeText(copyText);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        }
+
+        function handleShare() {
+            if (navigator.share) navigator.share({ title: 'Bhagavad Gita', text: copyText });
+            else handleCopy();
+        }
+
+        return (
+            <div className="message bot" style={{ maxWidth: '92%' }}>
+                <div className="bot-card">
+                    <div className="bot-card-header">
+                        <span>📖</span>
+                        <span>Bhagavad Gita As It Is</span>
+                    </div>
+
+                    {/* Summary */}
+                    {summary && (
+                        <div style={{ margin: '16px 18px 6px', padding: '18px 20px', background: 'var(--parchment)', borderRadius: '10px', borderLeft: '3px solid var(--gold)' }}>
+                            <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--gold)', letterSpacing: '2px', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>SUMMARY</div>
+                            <div>{renderSummary(summary)}</div>
+                        </div>
+                    )}
+
+                    {/* Verse cards */}
+                    {!direct && allMatches.length > 0 && (
+                        <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--gold)', letterSpacing: '2px', fontFamily: 'Inter, sans-serif', margin: '14px 18px -6px' }}>RELATED VERSES</div>
+                    )}
+                    <div style={{ padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                        {(direct ? allMatches.slice(0, mode === 'keyword' ? 5 : 1) : allMatches.slice(0, 5)).map((m, i) => (
+                            <div key={i} style={{ borderLeft: '3px solid var(--dark-parchment)', paddingLeft: '14px' }}>
+                                <div style={{ fontSize: '12px', fontWeight: '700', color: 'var(--deep-maroon)', fontFamily: 'Cinzel, serif', letterSpacing: '0.5px', marginBottom: '8px' }}>
+                                    Bhagavad Gita {m.chapter}.{m.verse} · <span style={{ fontWeight: '400', color: 'var(--saffron)' }}>{m.chapter_name}</span>
+                                </div>
+                                {m.devanagari && (
+                                    <div style={{ fontFamily: 'serif', fontSize: '17px', color: 'var(--deep-maroon)', lineHeight: '2.2', whiteSpace: 'pre-line', marginBottom: '10px' }}>
+                                        {m.devanagari}
+                                    </div>
+                                )}
+                                <div style={{ fontFamily: 'Crimson Text, serif', fontSize: '16px', color: 'var(--text-medium)', lineHeight: '1.8', fontStyle: 'italic', marginBottom: m.purport ? '12px' : '0' }}>
+                                    "{m.translation}"
+                                </div>
+                                {m.purport && mode === 'verse' && (
+                                    <div style={{ marginTop: '10px', paddingTop: '10px', borderTop: '1px solid var(--dark-parchment)', fontFamily: 'Crimson Text, serif', fontSize: '15px', color: 'var(--text-medium)', lineHeight: '1.85' }}>
+                                        <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--gold)', letterSpacing: '2px', fontFamily: 'Inter, sans-serif', marginBottom: '8px' }}>PURPORT</div>
+                                        {m.purport}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                        {!direct && allMatches.length > 5 && (
+                            <div>
+                                <button onClick={() => setShowMore(o => !o)} style={{ background: 'none', border: 'none', padding: '0', cursor: 'pointer', fontSize: '12px', fontWeight: '600', color: 'var(--saffron)', fontFamily: 'Inter, sans-serif', letterSpacing: '0.5px' }}>
+                                    {showMore ? '▲ less' : `▼ more (${allMatches.length - 5})`}
+                                </button>
+                                {showMore && (
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '20px' }}>
+                                        {allMatches.slice(5).map((m, i) => (
+                                            <div key={i} style={{ borderLeft: '3px solid var(--dark-parchment)', paddingLeft: '14px' }}>
+                                                <div style={{ fontSize: '12px', fontWeight: '700', color: 'var(--deep-maroon)', fontFamily: 'Cinzel, serif', letterSpacing: '0.5px', marginBottom: '8px' }}>
+                                                    Bhagavad Gita {m.chapter}.{m.verse} · <span style={{ fontWeight: '400', color: 'var(--saffron)' }}>{m.chapter_name}</span>
+                                                                </div>
+                                                {m.devanagari && (
+                                                    <div style={{ fontFamily: 'serif', fontSize: '17px', color: 'var(--deep-maroon)', lineHeight: '2.2', whiteSpace: 'pre-line', marginBottom: '10px' }}>
+                                                        {m.devanagari}
+                                                    </div>
+                                                )}
+                                                <div style={{ fontFamily: 'Crimson Text, serif', fontSize: '16px', color: 'var(--text-medium)', lineHeight: '1.8', fontStyle: 'italic' }}>
+                                                    "{m.translation}"
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="action-btns">
+                        <button className="action-btn" onClick={handleCopy}>{copied ? '✓ Copied' : '⎘ Copy'}</button>
+                        <button className="action-btn" onClick={handleShare}>↑ Share</button>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    const HL_COLORS = {
+        yellow: 'rgba(255,210,0,0.45)',
+        green:  'rgba(80,200,120,0.4)',
+        blue:   'rgba(100,160,255,0.4)',
+        pink:   'rgba(255,130,170,0.4)',
+    };
+
+    function applyHighlights(text, highlights) {
+        if (!highlights || highlights.length === 0) return [text];
+        let segments = [{ t: 'text', v: text }];
+        for (const h of highlights) {
+            const next = [];
+            for (const seg of segments) {
+                if (seg.t !== 'text') { next.push(seg); continue; }
+                const idx = seg.v.indexOf(h.text);
+                if (idx === -1) { next.push(seg); continue; }
+                if (idx > 0) next.push({ t: 'text', v: seg.v.slice(0, idx) });
+                next.push({ t: 'hl', v: h.text, color: h.color, note: h.note, id: h.id });
+                const after = seg.v.slice(idx + h.text.length);
+                if (after) next.push({ t: 'text', v: after });
+            }
+            segments = next;
+        }
+        return segments.map((seg, i) =>
+            seg.t === 'text' ? seg.v : (
+                <mark key={i} style={{ background: HL_COLORS[seg.color] || HL_COLORS.yellow, borderRadius: '2px', padding: '1px 0', cursor: 'default', fontStyle: 'inherit' }} title={seg.note || undefined}>{seg.v}</mark>
+            )
+        );
+    }
+
+    function SelectionToolbar({ selInfo, onSave, onClose }) {
+        const [note, setNote]       = useState('');
+        const [color, setColor]     = useState('yellow');
+        const [showNote, setShowNote] = useState(false);
+        if (!selInfo) return null;
+        return (
+            <div style={{ position: 'fixed', left: selInfo.x, top: selInfo.y, transform: 'translate(-50%, calc(-100% - 10px))', zIndex: 1000, background: '#2a1a0a', borderRadius: '8px', padding: '8px 12px', boxShadow: '0 4px 20px rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' }}>
+                {Object.entries(HL_COLORS).map(([name, bg]) => (
+                    <button key={name} onClick={() => setColor(name)} style={{ width: 16, height: 16, borderRadius: '50%', background: bg, border: color === name ? '2px solid white' : '2px solid transparent', cursor: 'pointer', padding: 0, flexShrink: 0 }} />
+                ))}
+                <div style={{ width: '1px', height: '16px', background: 'rgba(255,255,255,0.2)' }} />
+                <button onClick={() => setShowNote(s => !s)} style={{ background: 'none', border: 'none', color: showNote ? 'var(--gold)' : 'rgba(255,255,255,0.6)', fontSize: '13px', cursor: 'pointer', padding: 0 }} title="Add note">✏</button>
+                {showNote && (
+                    <input autoFocus value={note} onChange={e => setNote(e.target.value)} placeholder="Add a note…"
+                        style={{ background: 'rgba(255,255,255,0.1)', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.3)', color: 'white', fontSize: '12px', padding: '2px 4px', width: '150px', outline: 'none' }}
+                        onKeyDown={e => { if (e.key === 'Enter') { onSave(color, note); setNote(''); setShowNote(false); } if (e.key === 'Escape') onClose(); }}
+                    />
+                )}
+                <button onClick={() => { onSave(color, note); setNote(''); setShowNote(false); }} style={{ background: 'var(--gold)', border: 'none', color: '#2a1a0a', fontSize: '11px', fontWeight: '700', padding: '3px 8px', borderRadius: '4px', cursor: 'pointer', fontFamily: 'Inter, sans-serif' }}>Highlight</button>
+                <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '14px', cursor: 'pointer', padding: 0 }}>✕</button>
+            </div>
+        );
+    }
+
+    function NotesPanel({ allHighlights, onRemove, onNavigate }) {
+        const total = allHighlights.reduce((sum, g) => sum + g.highlights.length, 0);
+        return (
+            <div style={{ overflowY: 'auto', flex: 1 }}>
+                {total === 0 ? (
+                    <div style={{ padding: '20px 16px', color: 'var(--muted)', fontSize: '12px', fontFamily: 'Inter, sans-serif', lineHeight: 1.7 }}>
+                        Open any chapter, select text, and press Highlight to save a note.
+                    </div>
+                ) : (
+                    allHighlights.map(({ chapter, chapterTitle, highlights }) => (
+                        <div key={chapter}>
+                            <div style={{ padding: '8px 14px 6px', fontSize: '10px', fontWeight: '700', letterSpacing: '1.5px', fontFamily: 'Inter, sans-serif', color: 'var(--saffron)', background: 'rgba(201,160,39,0.07)', borderBottom: '1px solid rgba(201,160,39,0.15)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span>CH. {String(chapter).padStart(2,'0')} · {chapterTitle}</span>
+                                <button onClick={() => onNavigate(chapter)} style={{ background: 'none', border: 'none', fontSize: '10px', color: 'var(--gold)', cursor: 'pointer', padding: 0, fontFamily: 'Inter, sans-serif' }}>open →</button>
+                            </div>
+                            {highlights.map(h => (
+                                <div key={h.id} style={{ padding: '10px 14px', borderBottom: '1px solid rgba(201,160,39,0.08)' }}>
+                                    <div style={{ background: HL_COLORS[h.color] || HL_COLORS.yellow, borderRadius: '3px', padding: '4px 8px', fontSize: '13px', fontFamily: 'Crimson Text, serif', lineHeight: '1.5', marginBottom: h.note ? '5px' : '4px', color: 'var(--ink)' }}>
+                                        "{h.text}"
+                                    </div>
+                                    {h.note && (
+                                        <div style={{ fontSize: '12px', color: 'var(--text-medium)', fontFamily: 'Inter, sans-serif', lineHeight: '1.5', paddingLeft: '4px', marginBottom: '4px' }}>
+                                            {h.note}
+                                        </div>
+                                    )}
+                                    <button onClick={() => onRemove(chapter, h.id)} style={{ background: 'none', border: 'none', fontSize: '10px', color: 'var(--muted)', cursor: 'pointer', padding: 0, fontFamily: 'Inter, sans-serif' }}>remove</button>
+                                </div>
+                            ))}
+                        </div>
+                    ))
+                )}
+            </div>
+        );
+    }
+
+    function formatPurport(text, highlights) {
+        if (!text) return null;
+        const lines = text.split('\n').map(l => l.replace(/\xa0/g, ' ').trim());
+
+        const SANSKRIT_PARTICLES = new Set(['api','ca','tu','eva','iti','yatha','tatha','iva','vai','hi','kim','cha','na','aham','tvam','mam','tad','etad','yad','mad','asau','sah','tasya','yasya','idam','atra','tatra','yatra']);
+        const SANSKRIT_ENDING = /(?:ya|ni|na|nti|anti|tha|sha|ja|ka|ati|asya|aya|ada|udha|iva|ami|asi|ati)$/;
+
+        // A line is Sanskrit if it starts lowercase AND:
+        // 1. has surviving diacritical chars, OR
+        // 2. has 2+ hyphens (Sanskrit compounds like balagra-shata-bhagasya), OR
+        // 3. >50% of words match Sanskrit endings or particles (plain ASCII like svanya patyani pushnanti)
+        const isSanskritLine = (line) => {
+            if (!line || !/^['a-z]/.test(line)) return false;
+            if (/[àùìÀÙÌ]/.test(line)) return true;
+            const hyphenCount = (line.match(/-/g) || []).length;
+            if (hyphenCount >= 2 && !/^(non|self|well|re|pre|post|co|anti|over|under|un|in|dis|mis|multi|sub|super)-/i.test(line)) return true;
+            const words = line.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length > 1);
+            if (words.length < 3) return false;
+            const sanskritRatio = words.filter(w => SANSKRIT_PARTICLES.has(w) || SANSKRIT_ENDING.test(w)).length / words.length;
+            return sanskritRatio > 0.5;
+        };
+
+        const paragraphs = [];
+        let current = [];
+        let currentIsSanskrit = false;
+
+        const flush = () => {
+            const para = current.join(' ').replace(/\s+/g, ' ').trim();
+            if (para) paragraphs.push({ text: para, sanskrit: currentIsSanskrit });
+            current = [];
+        };
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            if (!line) continue;
+
+            const sanskrit = isSanskritLine(line);
+            // Flush when switching between Sanskrit and English
+            if (current.length > 0 && sanskrit !== currentIsSanskrit) flush();
+            if (current.length === 0) currentIsSanskrit = sanskrit;
+            current.push(line);
+
+            // Paragraph break: short line ending with sentence punct, next starts capital
+            const endsWithPunct = /[.!?]["']?\s*$/.test(line);
+            const isShort = line.length < 58;
+            const nextNonEmpty = lines.slice(i + 1).find(l => l.trim());
+            const nextStartsCapital = nextNonEmpty && /^[A-Z"'\u201C]/.test(nextNonEmpty);
+            if (endsWithPunct && isShort && nextStartsCapital) flush();
+        }
+        flush();
+
+        const filtered = paragraphs.filter(p => p.text);
+        if (!filtered.length) return null;
+        return filtered.map((para, idx) =>
+            para.sanskrit ? (
+                <p key={idx} style={{ fontFamily: 'Crimson Text, serif', fontSize: '15px', color: 'var(--saffron)', fontStyle: 'italic', lineHeight: '1.95', margin: idx === 0 ? '0' : '14px 0 0', paddingLeft: '12px', borderLeft: '3px solid var(--gold)' }}>
+                    {para.text}
+                </p>
+            ) : (
+                <p key={idx} style={{ fontFamily: 'Crimson Text, serif', fontSize: '15px', color: 'var(--text-medium)', lineHeight: '1.95', margin: idx === 0 ? '0' : '14px 0 0' }}>
+                    {applyHighlights(para.text, highlights)}
+                </p>
+            )
+        );
+    }
+
+    function VerseCard({ v, chapter, highlights }) {
+        const [showPurport, setShowPurport] = useState(false);
+        return (
+            <div style={{ background: 'white', border: '1px solid var(--dark-parchment)', borderRadius: '10px', marginBottom: '14px', boxShadow: '0 1px 6px rgba(44,24,16,0.05)', overflow: 'hidden' }}>
+                <div style={{ padding: '14px 20px 0' }}>
+                    <div style={{ fontSize: '11px', fontWeight: '600', color: 'var(--saffron)', letterSpacing: '1px', marginBottom: '10px', fontFamily: 'Inter, sans-serif' }}>BG {chapter}.{v.verse}</div>
+                    {v.devanagari && (
+                        <div style={{ fontFamily: 'serif', fontSize: '19px', color: 'var(--deep-maroon)', lineHeight: '2', whiteSpace: 'pre-line', marginBottom: '10px', textAlign: 'center' }}>{v.devanagari}</div>
+                    )}
+                    <div style={{ fontFamily: 'Crimson Text, serif', fontSize: '16px', color: 'var(--text-dark)', lineHeight: '1.75', fontStyle: 'italic', marginBottom: '14px' }}>
+                        "{applyHighlights(v.translation, highlights)}"
+                    </div>
+                </div>
+                {v.purport && (
+                    <div style={{ borderTop: '1px solid var(--dark-parchment)' }}>
+                        <button onClick={() => setShowPurport(p => !p)} style={{ width: '100%', background: 'none', border: 'none', padding: '10px 20px', cursor: 'pointer', textAlign: 'left', fontSize: '12px', fontWeight: '600', color: 'var(--saffron)', fontFamily: 'Inter, sans-serif', letterSpacing: '0.5px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span>PURPORT</span>
+                            <span>{showPurport ? '▲' : '▼'}</span>
+                        </button>
+                        {showPurport && (
+                            <div style={{ padding: '12px 20px 18px', borderTop: '1px solid var(--dark-parchment)', background: 'var(--light-cream)' }}>
+                                {formatPurport(v.purport, highlights)}
+                            </div>
+                        )}
+                    </div>
+                )}
+            </div>
+        );
+    }
+
+    function ChapterView({ chapter, onClose, highlights, onAddHighlight }) {
+        const [verses, setVerses]   = useState(null);
+        const [selInfo, setSelInfo] = useState(null);
+        const ch = GITA_CHAPTERS.find(c => c.num === chapter);
+
+        useEffect(() => {
+            setVerses(null);
+            fetch(`${API_URL}/chapter/${chapter}`)
+                .then(r => r.json())
+                .then(d => setVerses(d.verses))
+                .catch(() => setVerses([]));
+        }, [chapter]);
+
+        useEffect(() => {
+            function onMouseUp() {
+                setTimeout(() => {
+                    const sel = window.getSelection();
+                    const text = sel?.toString().trim();
+                    if (text && text.length > 1) {
+                        const rect = sel.getRangeAt(0).getBoundingClientRect();
+                        setSelInfo({ text, x: rect.left + rect.width / 2, y: rect.top });
+                    }
+                }, 10);
+            }
+            document.addEventListener('mouseup', onMouseUp);
+            return () => document.removeEventListener('mouseup', onMouseUp);
+        }, []);
+
+        function saveHighlight(color, note) {
+            onAddHighlight(selInfo.text, note, color);
+            setSelInfo(null);
+            window.getSelection()?.removeAllRanges();
+        }
+
+        return (
+            <div style={{ flex: 1, overflowY: 'auto', padding: '28px 32px' }}>
+                <SelectionToolbar selInfo={selInfo} onSave={saveHighlight} onClose={() => setSelInfo(null)} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
+                    <button onClick={onClose} style={{ background: 'none', border: '1px solid var(--dark-parchment)', borderRadius: '6px', padding: '6px 14px', cursor: 'pointer', fontSize: '13px', color: 'var(--text-medium)' }}>← Back to Chat</button>
+                    <div>
+                        <div style={{ fontFamily: 'Cinzel, serif', fontSize: '13px', color: 'var(--saffron)', letterSpacing: '2px' }}>CHAPTER {chapter}</div>
+                        <div style={{ fontFamily: 'Crimson Text, serif', fontSize: '18px', color: 'var(--deep-maroon)', fontWeight: '600' }}>{ch?.name}</div>
+                    </div>
+                </div>
+
+                {!verses && <div style={{ textAlign: 'center', color: 'var(--text-light)', paddingTop: '40px', fontFamily: 'Crimson Text, serif', fontSize: '16px' }}>Loading verses…</div>}
+                {verses && verses.length === 0 && <div style={{ textAlign: 'center', color: 'var(--text-light)', paddingTop: '40px', fontFamily: 'Crimson Text, serif', fontSize: '16px' }}>No verses found.</div>}
+                {verses && verses.map((v, i) => <VerseCard key={i} v={v} chapter={chapter} highlights={highlights} />)}
+            </div>
+        );
+    }
+
+    // ── Chat Page ──────────────────────────────────────────────────────────
+    function formatKrishnaText(text, highlights) {
+        if (!text) return null;
+
+        // Split on every newline first
+        const rawLines = text.split(/\n+/);
+
+        // Clean and deduplicate lines
+        const seen = new Set();
+        const lines = [];
+        for (const line of rawLines) {
+            const cleaned = line.replace(/\xa0/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!cleaned || seen.has(cleaned)) continue;
+            seen.add(cleaned);
+            // If a line is very long (no newlines in original — split chapters lose structure),
+            // break it at sentence boundaries into ~4-sentence chunks
+            if (cleaned.length > 600) {
+                const sentences = cleaned.match(/[^.!?]+[.!?]+[\s]*/g) || [cleaned];
+                const CHUNK = 4;
+                for (let s = 0; s < sentences.length; s += CHUNK) {
+                    const chunk = sentences.slice(s, s + CHUNK).join('').trim();
+                    if (chunk && !seen.has(chunk)) {
+                        seen.add(chunk);
+                        lines.push(chunk);
+                    }
+                }
+            } else {
+                lines.push(cleaned);
+            }
+        }
+
+        // Group consecutive short lines (< 80 chars) into verse blocks
+        const elements = [];
+        let i = 0;
+        while (i < lines.length) {
+            const isShort = lines[i].length < 80;
+            const nextIsShort = i + 1 < lines.length && lines[i + 1].length < 80;
+
+            if (isShort && nextIsShort) {
+                const verseLines = [];
+                while (i < lines.length && lines[i].length < 80) {
+                    verseLines.push(lines[i]);
+                    i++;
+                }
+                elements.push({ type: 'verse', lines: verseLines });
+            } else {
+                elements.push({ type: 'prose', text: lines[i] });
+                i++;
+            }
+        }
+
+        return elements.map((el, idx) => {
+            if (el.type === 'verse') {
+                return (
+                    <div key={idx} style={{
+                        margin: '24px 0',
+                        padding: '16px 24px',
+                        borderLeft: '3px solid var(--gold)',
+                        background: 'rgba(201,160,39,0.05)',
+                        borderRadius: '0 4px 4px 0',
+                    }}>
+                        {el.lines.map((line, j) => (
+                            <div key={j} style={{
+                                fontFamily: 'Georgia, serif',
+                                fontSize: '14px',
+                                lineHeight: '2',
+                                color: 'var(--ink)',
+                                fontStyle: 'italic',
+                            }}>{line}</div>
+                        ))}
+                    </div>
+                );
+            }
+
+            return (
+                <p key={idx} style={{
+                    fontFamily: 'Georgia, serif',
+                    fontSize: '15px',
+                    lineHeight: '1.9',
+                    color: 'var(--ink)',
+                    margin: '0 0 18px 0',
+                }}>
+                    {applyHighlights(el.text, highlights)}
+                </p>
+            );
+        });
+    }
+
+    function KrishnaChapterView({ chapter, chapterTitle, onClose, highlights, onAddHighlight }) {
+        const [data, setData]       = useState(null);
+        const [selInfo, setSelInfo] = useState(null);
+
+        useEffect(() => {
+            setData(null);
+            fetch(`${API_URL}/krishna/chapter/${chapter}`)
+                .then(r => r.json())
+                .then(d => setData(d))
+                .catch(() => setData({ text: '', chapter_title: chapterTitle }));
+        }, [chapter]);
+
+        useEffect(() => {
+            function onMouseUp() {
+                setTimeout(() => {
+                    const sel = window.getSelection();
+                    const text = sel?.toString().trim();
+                    if (text && text.length > 1) {
+                        const rect = sel.getRangeAt(0).getBoundingClientRect();
+                        setSelInfo({ text, x: rect.left + rect.width / 2, y: rect.top });
+                    }
+                }, 10);
+            }
+            document.addEventListener('mouseup', onMouseUp);
+            return () => document.removeEventListener('mouseup', onMouseUp);
+        }, []);
+
+        function saveHighlight(color, note) {
+            onAddHighlight(selInfo.text, note, color);
+            setSelInfo(null);
+            window.getSelection()?.removeAllRanges();
+        }
+
+        return (
+            <div style={{ flex: 1, overflowY: 'auto', padding: '28px 40px' }}>
+                <SelectionToolbar selInfo={selInfo} onSave={saveHighlight} onClose={() => setSelInfo(null)} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px' }}>
+                    <button onClick={onClose} style={{ background: 'none', border: '1px solid var(--gold)', color: 'var(--gold)', padding: '6px 14px', borderRadius: '4px', cursor: 'pointer', fontFamily: 'Inter, sans-serif', fontSize: '12px' }}>← Back to Chat</button>
+                    <div>
+                        <div style={{ fontFamily: 'Cinzel, serif', fontSize: '11px', color: 'var(--saffron)', letterSpacing: '3px' }}>CHAPTER {chapter}</div>
+                        <div style={{ fontFamily: 'Cinzel, serif', fontSize: '18px', color: 'var(--ink)', marginTop: '4px' }}>{data ? data.chapter_title : chapterTitle}</div>
+                    </div>
+                </div>
+
+                {!data && <div style={{ color: 'var(--muted)', fontFamily: 'Inter, sans-serif', fontSize: '14px' }}>Loading…</div>}
+
+                {data && (
+                    <div>
+                        {formatKrishnaText(data.text, highlights)}
+                    </div>
+                )}
+            </div>
+        );
+    }
+
+    function KrishnaBotMessage({ answer, matches }) {
+        const summary = answer && answer.summary ? answer.summary : '';
+        return (
+            <div className="message bot">
+                <div className="bot-bubble">
+                    {summary && (
+                        <div style={{ marginBottom: matches && matches.length ? '16px' : 0 }}>
+                            <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--gold)', letterSpacing: '2px', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>ANSWER</div>
+                            <div>{renderSummary(summary)}</div>
+                        </div>
+                    )}
+                    {matches && matches.length > 0 && (
+                        <div style={{ borderTop: summary ? '1px solid rgba(201,160,39,0.15)' : 'none', paddingTop: summary ? '16px' : 0 }}>
+                            <div style={{ fontSize: '10px', fontWeight: '700', color: 'var(--gold)', letterSpacing: '2px', fontFamily: 'Inter, sans-serif', marginBottom: '12px' }}>FROM THE BOOK</div>
+                            {matches.slice(0, 3).map((m, i) => (
+                                <div key={i} style={{ marginBottom: '14px', padding: '14px', background: 'rgba(201,160,39,0.05)', borderLeft: '3px solid var(--gold)', borderRadius: '4px' }}>
+                                    <div style={{ fontSize: '11px', fontWeight: '600', color: 'var(--saffron)', letterSpacing: '1px', marginBottom: '8px', fontFamily: 'Inter, sans-serif' }}>
+                                        Chapter {m.chapter} · {m.chapter_title}
+                                    </div>
+                                    <div style={{ fontSize: '14px', color: 'var(--ink)', lineHeight: '1.6', fontStyle: 'italic' }}>{m.text}</div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </div>
+        );
+    }
+
+    function ChatPage({ book = 'gita' }) {
+        const [messages, setMessages]       = useState([]);
+        const [input, setInput]             = useState('');
+        const [thinking, setThinking]       = useState(false);
+        const [activeChapter, setActive]    = useState(null);
+        const [krishnaChapters, setKCh]     = useState([]);
+        const [highlights, setHighlights]   = useState([]);   // current chapter
+        const [allHighlights, setAllHL]     = useState([]);   // all chapters for notes panel
+        const [sideTab, setSideTab]         = useState('chapters');
+        const [sidebarOpen, setSidebarOpen] = useState(false);
+        const endRef = useRef(null);
+
+        const bookKey = book === 'krishna' ? 'krishna' : 'gita';
+
+        useEffect(() => {
+            if (book === 'krishna' && krishnaChapters.length === 0) {
+                fetch(`${API_URL}/krishna/chapters`)
+                    .then(r => r.json())
+                    .then(d => setKCh(d.chapters || []))
+                    .catch(() => {});
+            }
+        }, [book]);
+
+        // Load current chapter highlights when chapter changes
+        useEffect(() => {
+            if (activeChapter !== null) {
+                const key = `bhakti-hl-${bookKey}-${activeChapter}`;
+                try { setHighlights(JSON.parse(localStorage.getItem(key)) || []); }
+                catch { setHighlights([]); }
+            }
+        }, [activeChapter, book]);
+
+        // Build allHighlights by scanning every chapter's localStorage key
+        function refreshAllHighlights(kcList) {
+            const chapterList = book === 'krishna'
+                ? (kcList || krishnaChapters).map(c => ({ num: c.chapter, title: c.chapter_title }))
+                : GITA_CHAPTERS.map(c => ({ num: c.num, title: c.name }));
+            const result = [];
+            for (const ch of chapterList) {
+                const key = `bhakti-hl-${bookKey}-${ch.num}`;
+                try {
+                    const hl = JSON.parse(localStorage.getItem(key)) || [];
+                    if (hl.length > 0) result.push({ chapter: ch.num, chapterTitle: ch.title, highlights: hl });
+                } catch {}
+            }
+            setAllHL(result);
+        }
+
+        // Refresh allHighlights when notes tab is opened or book changes
+        useEffect(() => {
+            if (sideTab === 'notes') refreshAllHighlights();
+        }, [sideTab, book, krishnaChapters]);
+
+        function addHighlight(text, note, color) {
+            const newHl = [...highlights, { id: Date.now().toString(), text, note, color }];
+            const key = `bhakti-hl-${bookKey}-${activeChapter}`;
+            localStorage.setItem(key, JSON.stringify(newHl));
+            setHighlights(newHl);
+            if (sideTab === 'notes') refreshAllHighlights();
+        }
+
+        function removeHighlight(chapter, id) {
+            const key = `bhakti-hl-${bookKey}-${chapter}`;
+            const current = JSON.parse(localStorage.getItem(key)) || [];
+            const newHl = current.filter(h => h.id !== id);
+            localStorage.setItem(key, JSON.stringify(newHl));
+            if (chapter === activeChapter) setHighlights(newHl);
+            refreshAllHighlights();
+        }
+
+        useEffect(() => {
+            endRef.current?.scrollIntoView({ behavior: 'smooth' });
+        }, [messages, thinking]);
+
+        async function send(text) {
+            const q = (text || input).trim();
+            if (!q || thinking) return;
+            setMessages(p => [...p, { type: 'user', text: q }]);
+            setInput('');
+            setThinking(true);
+            try {
+                const res  = await fetch(`${API_URL}/query`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: q, book }),
+                });
+                const data = await res.json();
+                setThinking(false);
+                const mode = data.mode || 'thematic';
+                if (data.matches && data.matches.length > 0 || data.answer) {
+                    setMessages(p => [...p, { type: 'bot', answer: data.answer || null, matches: data.matches || [], mode }]);
+                } else {
+                    setMessages(p => [...p, { type: 'error', text: 'No matching passages found. Try rephrasing your question.' }]);
+                }
+            } catch {
+                setThinking(false);
+                setMessages(p => [...p, { type: 'error', text: 'Could not connect to the server. Please make sure the backend is running.' }]);
+            }
+        }
+
+        function onKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+        }
+
+        const isKrishna = book === 'krishna';
+
+        const KRISHNA_SUGGESTIONS = [
+            "How was Krishna born?",
+            "Tell me about Radha and Krishna",
+            "What happened at the Rasa dance?",
+            "Who was Kamsa?",
+        ];
+
+        return (
+            <div className="chat-page">
+                {/* Sub-header for book context */}
+                <div className="chat-page-header">
+                    <span style={{ fontSize: '20px', color: 'var(--gold)' }}>ॐ</span>
+                    <div>
+                        <div className="chat-page-title">{isKrishna ? 'Krishna, The Supreme Personality of Godhead' : 'Bhagavad Gita As It Is'}</div>
+                        <div className="chat-page-sub">A.C. Bhaktivedanta Swami Prabhupada</div>
+                    </div>
+                </div>
+
+                <div className="chat-body">
+                    {/* Sidebar */}
+                    <div className={`chat-sidebar${sidebarOpen ? ' open' : ''}`}>
+                        <div className="chapters-header" onClick={() => setSidebarOpen(o => !o)}>
+                            {sidebarOpen ? 'Hide Chapters ▲' : 'Chapters ▼'}
+                        </div>
+                        <div className="sidebar-top">
+                            <div className="sidebar-cover-art" style={{ background: isKrishna ? KRISHNA_GRADIENT : GITA_GRADIENT }}>
+                                <div className="sidebar-cover-om">ॐ</div>
+                                <div className="sidebar-cover-title">{isKrishna ? 'KRISHNA THE SUPREME PERSONALITY' : 'BHAGAVAD GITA AS IT IS'}</div>
+                            </div>
+                            <div className="sidebar-book-meta">{isKrishna ? '90 Chapters' : '18 Chapters · 700 Verses'}</div>
+                        </div>
+
+                        <div className="chapters-section">
+                            <div style={{ display: 'flex', borderBottom: '1px solid rgba(201,160,39,0.2)', marginBottom: '4px' }}>
+                                {['chapters', 'notes'].map(tab => {
+                                    const totalNotes = allHighlights.reduce((s, g) => s + g.highlights.length, 0);
+                                    return (
+                                        <button key={tab} onClick={() => setSideTab(tab)} style={{ flex: 1, background: 'none', border: 'none', padding: '10px 0', cursor: 'pointer', fontSize: '10px', fontWeight: '700', letterSpacing: '1.5px', fontFamily: 'Inter, sans-serif', color: sideTab === tab ? 'var(--gold)' : 'var(--muted)', borderBottom: sideTab === tab ? '2px solid var(--gold)' : '2px solid transparent', marginBottom: '-1px', textTransform: 'uppercase' }}>
+                                            {tab}{tab === 'notes' && totalNotes > 0 ? ` (${totalNotes})` : ''}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                            {sideTab === 'notes' ? (
+                                <NotesPanel allHighlights={allHighlights} onRemove={removeHighlight} onNavigate={ch => { setActive(ch); setSideTab('chapters'); }} />
+                            ) : (
+                                isKrishna
+                                    ? krishnaChapters.map(ch => (
+                                        <div key={ch.chapter} className={`chapter-item ${activeChapter === ch.chapter ? 'active' : ''}`} onClick={() => { setActive(ch.chapter); setSidebarOpen(false); }}>
+                                            <div className="ch-num">CH. {String(ch.chapter).padStart(2, '0')}</div>
+                                            <div className="ch-name">{ch.chapter_title}</div>
+                                        </div>
+                                    ))
+                                    : GITA_CHAPTERS.map(ch => (
+                                        <div key={ch.num} className={`chapter-item ${activeChapter === ch.num ? 'active' : ''}`} onClick={() => { setActive(ch.num); setSidebarOpen(false); }}>
+                                            <div className="ch-num">CH. {String(ch.num).padStart(2, '0')}</div>
+                                            <div className="ch-name">{ch.name}</div>
+                                        </div>
+                                    ))
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Chat Main */}
+                    <div className="chat-main">
+                        {activeChapter && !isKrishna ? (
+                            <ChapterView chapter={activeChapter} onClose={() => setActive(null)} highlights={highlights} onAddHighlight={addHighlight} />
+                        ) : activeChapter && isKrishna ? (
+                            <KrishnaChapterView
+                                chapter={activeChapter}
+                                chapterTitle={(krishnaChapters.find(c => c.chapter === activeChapter) || {}).chapter_title || ''}
+                                onClose={() => setActive(null)}
+                                highlights={highlights}
+                                onAddHighlight={addHighlight}
+                            />
+                        ) : (<>
+                            <div className="chat-messages">
+                                <div className="welcome-card">
+                                    <span className="welcome-om">ॐ</span>
+                                    <h3>{isKrishna ? 'Ask about Krishna' : 'Ask the Bhagavad Gita'}</h3>
+                                    <p>
+                                        {isKrishna
+                                            ? 'Explore the transcendental pastimes and teachings of Lord Kṛṣṇa through the words of Srila Prabhupada.'
+                                            : 'Ask any question and receive the exact words of Srila Prabhupada — with chapter, verse, and source citation. No interpretation, only truth.'}
+                                    </p>
+                                    <div className="suggestion-chips">
+                                        {(isKrishna ? KRISHNA_SUGGESTIONS : SUGGESTIONS).map(s => (
+                                            <div key={s} className="chip" onClick={() => send(s)}>{s}</div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {messages.map((m, i) =>
+                                    m.type === 'user'
+                                        ? <div key={i} className="message user"><div className="user-bubble">{m.text}</div></div>
+                                        : m.type === 'error'
+                                        ? <div key={i} className="message bot"><div className="error-bubble">{m.text}</div></div>
+                                        : isKrishna
+                                            ? <KrishnaBotMessage key={i} answer={m.answer} matches={m.matches} />
+                                            : <BotMessage key={i} answer={m.answer} matches={m.matches} mode={m.mode || 'thematic'} onRelated={send} />
+                                )}
+
+                                {thinking && <ThinkingBubble />}
+                                <div ref={endRef} />
+                            </div>
+
+                            <div className="chat-input-area">
+                                <textarea
+                                    className="chat-input"
+                                    placeholder={isKrishna ? 'Ask anything about Krishna…' : 'Ask anything from the Bhagavad Gita…'}
+                                    value={input}
+                                    onChange={e => setInput(e.target.value)}
+                                    onKeyDown={onKey}
+                                    rows={1}
+                                />
+                                <button className="send-btn" onClick={() => send()} disabled={!input.trim() || thinking}>›</button>
+                            </div>
+                        </>)}
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    // ── App Router ─────────────────────────────────────────────────────────
+    function App() {
+        const [page, setPage]         = useState('home');
+        const [chatBook, setChatBook] = useState('gita');
+
+        function navigate(p) { setPage(p); window.scrollTo(0, 0); }
+
+        function openBook(book) {
+            setChatBook(book);
+            navigate('chat');
+        }
+
+        return (
+            <div>
+                <TopNav page={page} onNavigate={navigate} />
+
+                {page === 'home'    && <HomePage    onNavigate={navigate} />}
+                {page === 'library' && <LibraryPage onOpenGita={() => openBook('gita')} onOpenKrishna={() => openBook('krishna')} />}
+                {page === 'videos'  && <VideosPage />}
+                {page === 'chat'    && <ChatPage book={chatBook} />}
+            </div>
+        );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
